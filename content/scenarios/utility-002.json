@@ -1,0 +1,93 @@
+{
+  "id": "utility-002",
+  "title": "Electric bill email",
+  "category": "utility-scam",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "riverbend",
+  "context": "Riverbend Electric supplies your power. Your bill is usually around $110, and it's paid by autopay on the 20th.",
+  "sender_name": "Riverbend Electric",
+  "sender_address": "billing@riverbendelectric.example",
+  "subject": "Your December bill is ready",
+  "received_at": "9:15 AM",
+  "body": "Hi Jordan,\n\nYour December bill for account ending in 3307 is ready.\n\nAmount: $118.42\nAutopay date: December 20\nService address: 412 Maple St, Columbus, OH\n\nYou don't need to do anything. We'll take the payment automatically on December 20.\n\n[[View your bill]]\n\nYou can also see your bill in the Riverbend app.\n\nRiverbend Electric",
+  "links": [
+    {
+      "label": "View your bill",
+      "url": "https://www.riverbendelectric.example/account/bills"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "@riverbendelectric.example",
+      "type": "official-domain",
+      "text": "Sent from your utility's own web address, the same one on your paper bill."
+    },
+    {
+      "target": "body",
+      "match": "Hi Jordan",
+      "type": "uses-your-name",
+      "text": "It uses your name."
+    },
+    {
+      "target": "body",
+      "match": "account ending in 3307",
+      "type": "specific-details",
+      "text": "It gives the end of your account number, which you can match against your bill."
+    },
+    {
+      "target": "body",
+      "match": "$118.42",
+      "type": "matches-your-action",
+      "text": "Close to what you usually pay."
+    },
+    {
+      "target": "body",
+      "match": "412 Maple St, Columbus, OH",
+      "type": "specific-details",
+      "text": "Your real service address."
+    },
+    {
+      "target": "body",
+      "match": "You don't need to do anything",
+      "type": "no-request",
+      "text": "No pressure and no deadline. Autopay takes care of it."
+    },
+    {
+      "target": "link",
+      "match": "View your bill",
+      "type": "link-matches",
+      "text": "The link goes to the utility's own website."
+    }
+  ],
+  "explanation": "Compare this with the shut-off text from a random number: this one has your name, your account ending and address, a normal amount, weeks of notice, and no demand at all. Real bills give you time and let you pay through the utility's own website, app or mail.",
+  "correct_action": "Nothing to do. If you want to check, open the Riverbend app or the website you normally use.",
+  "follow_up": {
+    "question": "What's the biggest difference between this email and a shut-off scam?",
+    "options": [
+      {
+        "text": "This one uses the company's colors",
+        "correct": false,
+        "feedback": "Scammers copy colors and logos easily. Look at what the message asks you to do."
+      },
+      {
+        "text": "It gives specific details and doesn't rush you or ask for payment another way",
+        "correct": true,
+        "feedback": "Right. Real bills give you time and use the payment methods you already set up."
+      },
+      {
+        "text": "It arrived by email instead of text",
+        "correct": false,
+        "feedback": "Scams arrive by email too. The pressure and payment method are what give them away."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

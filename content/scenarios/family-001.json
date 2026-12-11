@@ -1,0 +1,77 @@
+{
+  "id": "family-001",
+  "title": "'Hi, it's me, new number'",
+  "category": "family-emergency",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "context": "Your son Ethan is away at college. His number is saved in your phone.",
+  "sender_name": "+1 (628) 555-0136",
+  "sender_address": "+1 (628) 555-0136",
+  "subject": null,
+  "received_at": "10:18 PM",
+  "body": "Hey it's me, Ethan. Dropped my phone and this is my new number, save it! 😅 Can you do me a huge favor? I need to pay a $680 bill today and my bank app is locked on the new phone. Can you send it with Zelle to my roommate Kyle? I'll pay you back Friday. Please don't call, the mic on this phone is broken.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (628) 555-0136",
+      "type": "unknown-number",
+      "text": "Not Ethan's saved number."
+    },
+    {
+      "target": "body",
+      "match": "this is my new number",
+      "type": "spoofed-sender",
+      "text": "The 'new number' story is how scammers explain why the text isn't from your child's real number."
+    },
+    {
+      "target": "body",
+      "match": "$680 bill today",
+      "type": "urgency",
+      "text": "An urgent money problem, so you help first and ask questions later."
+    },
+    {
+      "target": "body",
+      "match": "send it with Zelle to my roommate Kyle",
+      "type": "personal-account",
+      "text": "Money to someone else's account. If it were really Ethan, why not his own?"
+    },
+    {
+      "target": "body",
+      "match": "Please don't call",
+      "type": "no-verify",
+      "text": "An excuse to stop you from doing the one thing that would expose them: calling your son's real number."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "'Hi Mom/Dad, new number' scams work because they hit your instinct to help your child. Scammers often get names from social media, so the right name proves nothing. The same trick happens by phone, and AI can now copy a voice from a short video clip, so a call that sounds like your child can also be fake. The fix is the same either way: check through a channel you already trust.",
+  "correct_action": "Don't send money. Call or text Ethan's old, saved number. If you can't reach him, contact someone who can (a roommate or school you already know). Agree on a family code word for emergencies.",
+  "follow_up": {
+    "question": "What's the best protection against this, and against AI voice-clone calls that sound exactly like your child?",
+    "options": [
+      {
+        "text": "Ask them to send a selfie",
+        "correct": false,
+        "feedback": "Photos can be taken from social media, or faked with AI."
+      },
+      {
+        "text": "Agree on a family code word that only your family knows",
+        "correct": true,
+        "feedback": "Yes. A scammer can copy a name, a voice or a photo, but not a word you've never written down online."
+      },
+      {
+        "text": "Send a small amount first to see if it's really them",
+        "correct": false,
+        "feedback": "Any amount you send is gone, and it marks you as someone who pays."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows family emergency scams described by the FTC.",
+  "source_url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

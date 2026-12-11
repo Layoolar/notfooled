@@ -1,0 +1,69 @@
+{
+  "id": "code-002",
+  "title": "Wells Fargo sign-in code text",
+  "category": "account-takeover",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "wellsfargo",
+  "context": "You're setting up the Wells Fargo app on your new phone, and you just chose \"Text me a code\". Your Wells Fargo texts always come from this short code.",
+  "sender_name": "04528",
+  "sender_address": "04528",
+  "subject": null,
+  "received_at": "3:47 PM",
+  "body": "Wells Fargo: Your one-time code is 739104. It expires in 10 minutes. We will NEVER call or text you asking for this code. Don't share it with anyone.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "04528",
+      "type": "known-sender",
+      "text": "The same short code your real Wells Fargo texts always come from."
+    },
+    {
+      "target": "body",
+      "match": "Your one-time code is 739104",
+      "type": "matches-your-action",
+      "text": "You just asked for a code, and it arrived seconds later."
+    },
+    {
+      "target": "body",
+      "match": "We will NEVER call or text you asking for this code",
+      "type": "no-request",
+      "text": "It warns you not to share the code. Real code texts do."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No link and nothing to reply. You type the code into the app yourself."
+    }
+  ],
+  "explanation": "A one-time code is real when you just asked for it, and it's only ever typed into the app or website where you started. Scammers use real codes too: they start signing in to your account, your bank texts you a genuine code, and then they call pretending to be the bank and ask you to read it out. The text was real. The call is the scam.",
+  "correct_action": "Type the code into the Wells Fargo app on your new phone. Never read it to anyone.",
+  "follow_up": {
+    "question": "Ten minutes later, a call shows Wells Fargo's real phone number. The caller says they need that code to \"stop a fraudulent charge\". What's going on?",
+    "options": [
+      {
+        "text": "It's the bank, because the caller ID shows their real number",
+        "correct": false,
+        "feedback": "Caller ID can be faked to show any number, including your bank's."
+      },
+      {
+        "text": "It's a scam. Hang up and call the number on the back of your card",
+        "correct": true,
+        "feedback": "Right. Anyone who asks for your code is a scammer, whatever the caller ID says."
+      },
+      {
+        "text": "Read them the code, but only the first three digits",
+        "correct": false,
+        "feedback": "Don't share any of it. Hang up and call your bank yourself."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

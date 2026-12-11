@@ -1,0 +1,81 @@
+{
+  "id": "utility-001",
+  "title": "Power shut-off text",
+  "category": "utility-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "riverbend",
+  "context": "Riverbend Electric supplies your power, and you pay your bill every month by autopay.",
+  "sender_name": "+1 (614) 555-0177",
+  "sender_address": "+1 (614) 555-0177",
+  "subject": null,
+  "received_at": "11:46 AM",
+  "body": "RIVERBEND ELECTRIC: Your account is past due ($286.40). Service disconnection is scheduled for TODAY at 3:00 PM. To avoid shut-off, call our billing dept now at (614) 555-0177. Payment accepted by Zelle, Cash App or prepaid card only.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (614) 555-0177",
+      "type": "unknown-number",
+      "text": "A random phone number, not your utility's usual way of contacting you."
+    },
+    {
+      "target": "body",
+      "match": "Your account is past due",
+      "type": "unexpected",
+      "text": "You pay by autopay. A surprise past-due notice is a reason to check, not to pay."
+    },
+    {
+      "target": "body",
+      "match": "TODAY at 3:00 PM",
+      "type": "urgency",
+      "text": "A few hours' notice. Real utilities send written notices well before any shut-off."
+    },
+    {
+      "target": "body",
+      "match": "call our billing dept now at (614) 555-0177",
+      "type": "callback",
+      "text": "The number in the text reaches the scammer. Use the number on your bill."
+    },
+    {
+      "target": "body",
+      "match": "Zelle, Cash App or prepaid card only",
+      "type": "gift-card",
+      "text": "Utilities don't demand payment apps or prepaid cards. Only scammers do, because the money can't be pulled back."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "No account number and no service address. Just your utility's name."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Utility shut-off scams threaten to cut your power within hours, often on hot or cold days, or targeting small businesses at busy times. Real utilities send written notices in advance, take payments through their own website or app, and never insist on Zelle, Cash App, gift cards or prepaid cards.",
+  "correct_action": "Don't call the number in the text. Check your balance in your utility's app, on your bill, or by calling the number printed on your bill. Forward the text to 7726 (SPAM).",
+  "follow_up": {
+    "question": "The scammer says a technician is on the way to cut your power unless you pay in the next 30 minutes. What should you do?",
+    "options": [
+      {
+        "text": "Pay quickly to be safe, and sort it out later",
+        "correct": false,
+        "feedback": "Money sent by Zelle, Cash App or prepaid card is almost impossible to get back."
+      },
+      {
+        "text": "Hang up and call the number on your bill",
+        "correct": true,
+        "feedback": "Right. Your real utility can tell you in a minute whether you owe anything."
+      },
+      {
+        "text": "Ask them to prove it by telling you your account number",
+        "correct": false,
+        "feedback": "They might have it, from an old bill or a data breach. Check through your utility instead."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

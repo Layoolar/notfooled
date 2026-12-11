@@ -1,0 +1,97 @@
+{
+  "id": "shop-002",
+  "title": "Amazon shipping email",
+  "category": "online-shopping",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "amazon",
+  "context": "Two days ago you ordered a $14.99 phone case on Amazon.",
+  "sender_name": "Amazon.com",
+  "sender_address": "shipment-tracking@amazon.com",
+  "subject": "Your Amazon.com order of Clear Phone Case has shipped",
+  "received_at": "9:04 AM",
+  "body": "Hi Jordan,\n\nYour package is on its way.\n\nClear Phone Case for iPhone 15\nArriving Friday, December 12\nShip to: Jordan Taylor, Columbus, OH\n\n[[Track package]]\n\nOrder #113-7720458-2209136\nOrder total: $14.99\n\nYou can also check this order anytime in the Amazon app under Your Orders.\n\nAmazon.com",
+  "links": [
+    {
+      "label": "Track package",
+      "url": "https://www.amazon.com/gp/your-account/order-history"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "@amazon.com",
+      "type": "official-domain",
+      "text": "Sent from an address ending in amazon.com, with nothing added to it."
+    },
+    {
+      "target": "body",
+      "match": "Hi Jordan",
+      "type": "uses-your-name",
+      "text": "It uses your name."
+    },
+    {
+      "target": "body",
+      "match": "Clear Phone Case for iPhone 15",
+      "type": "matches-your-action",
+      "text": "It's the item you actually ordered, for the price you paid."
+    },
+    {
+      "target": "body",
+      "match": "Jordan Taylor, Columbus, OH",
+      "type": "specific-details",
+      "text": "Shipping to you, at your address."
+    },
+    {
+      "target": "link",
+      "match": "Track package",
+      "type": "link-matches",
+      "text": "The button really goes to amazon.com."
+    },
+    {
+      "target": "body",
+      "match": "check this order anytime in the Amazon app",
+      "type": "points-to-app",
+      "text": "It reminds you that you can check in the app yourself."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "It doesn't ask you to call, pay, sign in or 'verify' anything."
+    }
+  ],
+  "explanation": "This one is real. It's for something you actually ordered, uses your name, comes from amazon.com, and the button goes where it says. It doesn't ask you to call, pay or sign in. Even so, checking Your Orders in the app is the safest habit, because then you never have to judge an email.",
+  "correct_action": "Nothing to do. Track it in the Amazon app if you like.",
+  "follow_up": {
+    "question": "Which detail is the most reliable way to tell this real email from the fake iPhone order?",
+    "options": [
+      {
+        "text": "The Amazon colors and name at the top",
+        "correct": false,
+        "feedback": "Logos, colors and names are the easiest things to copy. The fake one had them too."
+      },
+      {
+        "text": "The sender's address and where the link really goes",
+        "correct": true,
+        "feedback": "Yes. Scammers can copy the look exactly, but they can't send from amazon.com."
+      },
+      {
+        "text": "That it has an order number",
+        "correct": false,
+        "feedback": "Fake emails include made-up order numbers too."
+      },
+      {
+        "text": "That it says 'Amazon.com' at the bottom",
+        "correct": false,
+        "feedback": "Anyone can type that."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

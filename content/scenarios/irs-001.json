@@ -1,0 +1,93 @@
+{
+  "id": "irs-001",
+  "title": "IRS refund email",
+  "category": "government-impersonation",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "irs",
+  "context": "You filed your taxes back in March and already got your refund.",
+  "sender_name": "Internal Revenue Service",
+  "sender_address": "refunds@irs-gov-taxrefund.example",
+  "subject": "Tax Refund Notification: You are eligible for $1,284.50",
+  "received_at": "1:37 PM",
+  "body": "Dear Taxpayer,\n\nAfter the last annual calculation of your fiscal activity, we have determined that you are eligible to receive an additional tax refund of $1,284.50.\n\nTo receive your refund, submit the secure refund request form below. You will need:\n- Full name and date of birth\n- Social Security number\n- Bank routing and account number\n\n[[Claim My Refund]]\n\nRequests not received within 48 hours will be forfeited.\n\nInternal Revenue Service\nU.S. Department of the Treasury",
+  "links": [
+    {
+      "label": "Claim My Refund",
+      "url": "https://irs-gov-taxrefund.example/claim"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_name",
+      "match": "Internal Revenue Service",
+      "type": "authority-claim",
+      "text": "Anyone can type any name as the sender. Check the actual address."
+    },
+    {
+      "target": "sender_address",
+      "match": "irs-gov-taxrefund.example",
+      "type": "lookalike-domain",
+      "text": "The IRS website is irs.gov. This address just has 'irs-gov' inside a different name."
+    },
+    {
+      "target": "body",
+      "match": "Dear Taxpayer",
+      "type": "generic-greeting",
+      "text": "They don't know your name."
+    },
+    {
+      "target": "body",
+      "match": "additional tax refund of $1,284.50",
+      "type": "unexpected",
+      "text": "You already got your refund. Surprise money is bait."
+    },
+    {
+      "target": "body",
+      "match": "Social Security number",
+      "type": "asks-for-secrets",
+      "text": "Your SSN plus your bank details is everything a criminal needs to steal your identity or file a fake tax return in your name."
+    },
+    {
+      "target": "body",
+      "match": "within 48 hours will be forfeited",
+      "type": "urgency",
+      "text": "A deadline to stop you from checking."
+    },
+    {
+      "target": "link",
+      "match": "Claim My Refund",
+      "type": "suspicious-link",
+      "text": "Goes to irs-gov-taxrefund.example, not irs.gov."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "The IRS doesn't start contact by email, text or social media to ask for personal or financial information. It contacts people by mail. Real refunds come from the tax return you filed, and you can check on one at irs.gov. Scammers send these all year, and even more around tax season.",
+  "correct_action": "Don't click or reply. Forward the email to phishing@irs.gov, then delete it. To check on a real refund, go to irs.gov yourself and use 'Where's My Refund?'.",
+  "follow_up": {
+    "question": "What can a scammer do with your name, date of birth, SSN and bank details?",
+    "options": [
+      {
+        "text": "Not much. They'd also need your passwords",
+        "correct": false,
+        "feedback": "Your SSN and date of birth are often all they need to pass identity checks."
+      },
+      {
+        "text": "Open credit cards and loans in your name, and file a fake tax return to steal your refund",
+        "correct": true,
+        "feedback": "Exactly. If you've shared them, go to IdentityTheft.gov and freeze your credit at all three bureaus."
+      },
+      {
+        "text": "Only send you more spam",
+        "correct": false,
+        "feedback": "It's much worse than spam. This is the full kit for identity theft."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

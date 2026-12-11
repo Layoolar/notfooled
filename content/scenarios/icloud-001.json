@@ -1,0 +1,87 @@
+{
+  "id": "icloud-001",
+  "title": "iCloud storage full",
+  "category": "account-takeover",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "apple",
+  "context": "You use an iPhone and have seen 'iCloud storage almost full' warnings on it before.",
+  "sender_name": "iCloud",
+  "sender_address": "noreply@icloud-storage-alerts.example",
+  "subject": "Your iCloud storage is full: photos will be deleted",
+  "received_at": "3:45 PM",
+  "body": "Dear User,\n\nYour iCloud storage is full. As a result, your photos, videos and files are no longer backed up and will be permanently deleted on December 14, 2026.\n\nAs a loyal Apple customer, you qualify for 50 GB of additional storage FREE. Simply confirm your payment details to activate it.\n\n[[Get 50 GB Free]]\n\nThank you,\nThe iCloud Team",
+  "links": [
+    {
+      "label": "Get 50 GB Free",
+      "url": "https://icloud-storage-alerts.example/upgrade"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "icloud-storage-alerts.example",
+      "type": "lookalike-domain",
+      "text": "Not an Apple address. It just has 'icloud' in a different name."
+    },
+    {
+      "target": "body",
+      "match": "Dear User",
+      "type": "generic-greeting",
+      "text": "Apple knows the name on your account."
+    },
+    {
+      "target": "body",
+      "match": "permanently deleted on December 14, 2026",
+      "type": "threat",
+      "text": "A scary deadline for your photos, the thing most people can't stand to lose."
+    },
+    {
+      "target": "body",
+      "match": "50 GB of additional storage FREE",
+      "type": "too-good-to-be-true",
+      "text": "A free gift for 'loyal customers' is bait."
+    },
+    {
+      "target": "body",
+      "match": "confirm your payment details",
+      "type": "asks-for-secrets",
+      "text": "Something free doesn't need your card details. This is what they're after."
+    },
+    {
+      "target": "link",
+      "match": "Get 50 GB Free",
+      "type": "suspicious-link",
+      "text": "Goes to icloud-storage-alerts.example, not Apple."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "This one works because it's believable: lots of people really are running out of iCloud space. But real storage warnings show up on your iPhone itself, in Settings, and they don't come with a 'free storage' offer that needs your card. Scams like this go after the things you care about most, like family photos, to make you act before you check.",
+  "correct_action": "Don't click. On your iPhone, open Settings, tap your name, then iCloud, to see your real storage. Delete the email.",
+  "follow_up": {
+    "question": "Where's the safest place to check how much iCloud storage you really have?",
+    "options": [
+      {
+        "text": "Through the link in the email, carefully",
+        "correct": false,
+        "feedback": "The page behind the link is made to look exactly like Apple's."
+      },
+      {
+        "text": "In Settings on your iPhone, under your name and then iCloud",
+        "correct": true,
+        "feedback": "Yes. Going there yourself means you never have to judge the email at all."
+      },
+      {
+        "text": "By replying to the email and asking",
+        "correct": false,
+        "feedback": "You'd be asking the scammer."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

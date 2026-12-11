@@ -1,0 +1,86 @@
+{
+  "id": "job-002",
+  "title": "Job interview invitation",
+  "category": "job-scam",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "brightfield",
+  "context": "Last week you applied for a Customer Support Specialist job through Brightfield Energy's own careers website.",
+  "sender_name": "Brightfield Energy Careers",
+  "sender_address": "careers@brightfieldenergy.example",
+  "subject": "Interview invitation: Customer Support Specialist (Req #4471)",
+  "received_at": "11:20 AM",
+  "body": "Hi Jordan,\n\nThank you for applying for the Customer Support Specialist position (Req #4471) at Brightfield Energy.\n\nWe'd like to invite you to a 30-minute video interview with Maria Chen, Support Team Lead. Please choose a time that works for you:\n\n[[Schedule your interview]]\n\nIf you have questions, reply to this email or call our recruiting team at the number listed on our careers page.\n\nWe look forward to speaking with you.\n\nBrightfield Energy Talent Acquisition",
+  "links": [
+    {
+      "label": "Schedule your interview",
+      "url": "https://brightfieldenergy.example/careers/schedule"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "@brightfieldenergy.example",
+      "type": "official-domain",
+      "text": "Sent from the company's own domain, the same one as the careers site you applied on."
+    },
+    {
+      "target": "body",
+      "match": "Hi Jordan",
+      "type": "uses-your-name",
+      "text": "It uses your name."
+    },
+    {
+      "target": "body",
+      "match": "Customer Support Specialist position (Req #4471)",
+      "type": "matches-your-action",
+      "text": "It's the exact job you applied for."
+    },
+    {
+      "target": "body",
+      "match": "30-minute video interview with Maria Chen, Support Team Lead",
+      "type": "specific-details",
+      "text": "A real interview, by video, with a named person and job title."
+    },
+    {
+      "target": "link",
+      "match": "Schedule your interview",
+      "type": "link-matches",
+      "text": "The link goes to the company's own website."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No fee, no SSN, no bank details, no check. Just an interview."
+    }
+  ],
+  "explanation": "This one is real. It's for a job you actually applied for on the company's own site, comes from the company's domain, and invites you to a real video interview with a named person. It asks for nothing sensitive. Your SSN and bank details only come later, after a real offer, through official HR paperwork.",
+  "correct_action": "Schedule the interview. If you want to double-check, look up the company's careers page yourself and confirm the job is listed.",
+  "follow_up": {
+    "question": "Which of these would be a red flag, even in an interview invite that otherwise looks real?",
+    "options": [
+      {
+        "text": "The interview is a video call",
+        "correct": false,
+        "feedback": "Video interviews are normal, especially for remote jobs."
+      },
+      {
+        "text": "The 'interview' happens only by text chat on an app like Telegram or Signal",
+        "correct": true,
+        "feedback": "Yes. Chat-only 'interviews' are a classic fake-job sign. Real employers want to see and hear you."
+      },
+      {
+        "text": "It names the person who will interview you",
+        "correct": false,
+        "feedback": "That's a good sign. Real interviews have real interviewers."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

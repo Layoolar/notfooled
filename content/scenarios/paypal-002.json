@@ -1,0 +1,86 @@
+{
+  "id": "paypal-002",
+  "title": "PayPal payment received email",
+  "category": "payment-scam",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "paypal",
+  "context": "You just sold your old bike to your neighbor, Sam Rivera, for $80. Sam said he'd pay you on PayPal tonight.",
+  "sender_name": "PayPal",
+  "sender_address": "service@paypal.com",
+  "subject": "You've got money",
+  "received_at": "8:31 PM",
+  "body": "Hello, Jordan Taylor\n\nSam Rivera sent you $80.00 USD.\n\nNote from Sam Rivera: \"Thanks for the bike!\"\n\n[[View transaction]]\n\nTransaction ID: 4XN81253KD7720917\nThe money is in your PayPal balance.\n\nTo see all your activity, open the PayPal app or go to paypal.com.\n\nPayPal",
+  "links": [
+    {
+      "label": "View transaction",
+      "url": "https://www.paypal.com/myaccount/activity"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "service@paypal.com",
+      "type": "official-domain",
+      "text": "Sent from paypal.com, with nothing added to it."
+    },
+    {
+      "target": "body",
+      "match": "Hello, Jordan Taylor",
+      "type": "uses-your-name",
+      "text": "It uses your full name, as it appears on your account."
+    },
+    {
+      "target": "body",
+      "match": "Sam Rivera sent you $80.00 USD",
+      "type": "matches-your-action",
+      "text": "The right person and the right amount, when you expected it."
+    },
+    {
+      "target": "link",
+      "match": "View transaction",
+      "type": "link-matches",
+      "text": "The button really goes to paypal.com."
+    },
+    {
+      "target": "body",
+      "match": "open the PayPal app or go to paypal.com",
+      "type": "points-to-app",
+      "text": "It points you to the app, where you can confirm the money yourself."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "It doesn't ask you to do anything: no fee, no \"upgrade\", no shipping first."
+    }
+  ],
+  "explanation": "This is a normal payment notice. It matches the sale you just made, uses your name, and comes from paypal.com. Sellers are a favorite target, though. Fake \"payment received\" emails tell you the money is \"on hold until you send a tracking number\" or ask you to pay a fee to release it. Real money shows up in your balance, so the app is always the final check.",
+  "correct_action": "Open the PayPal app and check that the $80 is in your balance. Then hand over the bike.",
+  "follow_up": {
+    "question": "A different buyer emails a PayPal notice saying the money is \"on hold until you ship the item and reply with the tracking number\". What does that mean?",
+    "options": [
+      {
+        "text": "PayPal is protecting the buyer. Ship it",
+        "correct": false,
+        "feedback": "PayPal doesn't hold payments until you email a tracking number. That's a scam to get the item for free."
+      },
+      {
+        "text": "It's a fake. Check the app: no money in your balance means no payment",
+        "correct": true,
+        "feedback": "Right. If it isn't in your balance in the app, you haven't been paid."
+      },
+      {
+        "text": "Pay the small release fee they mention",
+        "correct": false,
+        "feedback": "There's no fee to receive money. Any fee request is the scam."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

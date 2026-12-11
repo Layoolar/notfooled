@@ -1,0 +1,76 @@
+{
+  "id": "bank-002",
+  "title": "Wells Fargo fraud alert text",
+  "category": "bank-impersonation",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "context": "You bank with Wells Fargo and have its app on your phone.",
+  "sender_name": "+1 (928) 555-0147",
+  "sender_address": "+1 (928) 555-0147",
+  "subject": null,
+  "received_at": "7:58 AM",
+  "body": "Wells Fargo Fraud Alert: Did you attempt a purchase of $1,249.99 at Walmart in Dallas, TX? Reply YES or NO. If NO, our fraud department will call you shortly to secure your account.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (928) 555-0147",
+      "type": "unknown-number",
+      "text": "Bank alerts come from a short code (a 5- or 6-digit number), the same one every time. This is an ordinary 10-digit phone number."
+    },
+    {
+      "target": "body",
+      "match": "$1,249.99 at Walmart in Dallas, TX",
+      "type": "unexpected",
+      "text": "A big purchase you didn't make, far from home, is there to scare you into responding fast."
+    },
+    {
+      "target": "body",
+      "match": "Reply YES or NO",
+      "type": "reply-trick",
+      "text": "Replying tells them your number is active and that you're worried. That's the setup for the call."
+    },
+    {
+      "target": "body",
+      "match": "our fraud department will call you",
+      "type": "callback",
+      "text": "The text exists to set up a phone call. On that call, a 'fraud agent' will ask for the code texted to you, or tell you to move money to a 'safe account'. That's the real scam."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "It doesn't say which card (like 'card ending in 4821'). Real alerts usually do."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "This is one of the most common bank scams in the US, and it's tricky because the text itself doesn't ask for anything dangerous. The damage happens on the phone. The caller sounds professional, may already know your name, and says they need to 'verify' you with a code they just texted. That code actually lets them sign in to your account or approve a payment. Or they say your account is compromised and you must move your money to a 'safe account' with Zelle or a wire. Banks never ask you to move money to protect it.",
+  "correct_action": "Don't reply. Open the Wells Fargo app and check your recent transactions, or call the number on the back of your card. If someone calls saying they're from your bank, hang up and call that number yourself.",
+  "follow_up": {
+    "question": "You replied NO, and a 'Wells Fargo fraud agent' calls. They say they'll text you a code to verify your identity and ask you to read it back. What do you do?",
+    "options": [
+      {
+        "text": "Read the code back. They're trying to help",
+        "correct": false,
+        "feedback": "That code lets them sign in to your account or approve a payment. Never share a one-time code with anyone who calls you."
+      },
+      {
+        "text": "Hang up and call the number on the back of your card",
+        "correct": true,
+        "feedback": "Yes. If there's a real problem, your bank will be able to see it when you call them."
+      },
+      {
+        "text": "Ask them to prove they're Wells Fargo by telling you your balance",
+        "correct": false,
+        "feedback": "Scammers often already have personal details from data breaches. Nothing they say on a call proves who they are."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows fake bank fraud-alert texts, the most-reported text scam according to the FTC.",
+  "source_url": "https://consumer.ftc.gov/consumer-alerts/2023/06/have-you-been-getting-scammy-text-messages",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "bank-001",
+  "title": "Wells Fargo: access limited",
+  "category": "bank-impersonation",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "wellsfargo",
+  "context": "You have a checking account with Wells Fargo.",
+  "sender_name": "Wells Fargo Online",
+  "sender_address": "alerts@wellsfargo-secure-verify.example",
+  "subject": "Action required: Your account access has been limited",
+  "received_at": "10:42 AM",
+  "body": "Dear Valued Customer,\n\nWe detected unusual sign-in activity on your Wells Fargo account. For your protection, your online access will be suspended within 24 hours unless you verify your identity.\n\nTo restore full access, click below and confirm your full name, date of birth, Social Security number, and online banking password.\n\n[[Verify My Identity]]\n\nFailure to verify will result in permanent closure of your account.\n\nSincerely,\nWells Fargo Online Security",
+  "links": [
+    {
+      "label": "Verify My Identity",
+      "url": "https://wellsfargo-secure-verify.example/signon"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "wellsfargo-secure-verify.example",
+      "type": "lookalike-domain",
+      "text": "Wells Fargo's emails come from addresses ending in wellsfargo.com. This domain just has the bank's name stuck on the front."
+    },
+    {
+      "target": "body",
+      "match": "Dear Valued Customer",
+      "type": "generic-greeting",
+      "text": "Your bank knows your name. A generic greeting means the sender doesn't."
+    },
+    {
+      "target": "body",
+      "match": "within 24 hours",
+      "type": "urgency",
+      "text": "A short deadline is there to make you panic and act before you think."
+    },
+    {
+      "target": "body",
+      "match": "Social Security number, and online banking password",
+      "type": "asks-for-secrets",
+      "text": "Your bank will never ask for your password or full Social Security number by email. This is exactly what they want to steal."
+    },
+    {
+      "target": "body",
+      "match": "permanent closure",
+      "type": "threat",
+      "text": "Threats are a pressure tactic. Banks don't close accounts over an unanswered email."
+    },
+    {
+      "target": "link",
+      "match": "Verify My Identity",
+      "type": "suspicious-link",
+      "text": "The button leads to wellsfargo-secure-verify.example, a look-alike site, not the bank."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "This is a classic bank phishing email. It uses fear (your access will be suspended) and a deadline (24 hours) to rush you into typing your password and Social Security number into a fake site. With those, scammers can drain your account and open credit in your name. The Wells Fargo colors and name prove nothing, because they're the easiest things to copy. The real giveaways: the sender's domain isn't wellsfargo.com, it doesn't use your name, and it asks for your password.",
+  "correct_action": "Don't click or reply. Open the Wells Fargo app or type wellsfargo.com yourself, or call the number on the back of your card. Report the email to your bank (its website lists where to forward phishing), then delete it.",
+  "follow_up": {
+    "question": "Suppose you had already clicked the link and typed your password and SSN. What should you do first?",
+    "options": [
+      {
+        "text": "Wait and see if any money goes missing",
+        "correct": false,
+        "feedback": "Scammers move fast, often within minutes. Waiting gives them time."
+      },
+      {
+        "text": "Call your bank right away using the number on your card, change your password, and freeze your credit",
+        "correct": true,
+        "feedback": "Yes. Your bank can lock the account. A credit freeze (free at each credit bureau) stops new accounts being opened with your SSN."
+      },
+      {
+        "text": "Reply to the email asking them to cancel the verification",
+        "correct": false,
+        "feedback": "You'd be talking to the scammer, who will use the reply to keep you engaged."
+      },
+      {
+        "text": "Delete the email so it can't cause more harm",
+        "correct": false,
+        "feedback": "Deleting it doesn't undo anything. They already have your details."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

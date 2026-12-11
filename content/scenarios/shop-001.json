@@ -1,0 +1,87 @@
+{
+  "id": "shop-001",
+  "title": "Amazon iPhone order email",
+  "category": "online-shopping",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "brand": "amazon",
+  "context": "You shop on Amazon a few times a month. You haven't ordered anything expensive lately.",
+  "sender_name": "Amazon.com",
+  "sender_address": "auto-confirm@amazon-orders-support.example",
+  "subject": "Your Amazon.com order #112-4829137-5520194 has been placed",
+  "received_at": "6:12 AM",
+  "body": "Hello,\n\nThank you for your order. We'll let you know once your item has shipped.\n\nApple iPhone 16 Pro Max, 1TB, Desert Titanium\nQty: 1\nOrder total: $1,599.00\nShip to: Brandon K., Houston, TX\n\nIf you did not place this order, call Amazon Support immediately at (614) 555-0142 to cancel it and receive a full refund.\n\n[[https://www.amazon.com/your-orders]]\n\nAmazon.com",
+  "links": [
+    {
+      "label": "https://www.amazon.com/your-orders",
+      "url": "https://amazon-orders-support.example/signin"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "amazon-orders-support.example",
+      "type": "lookalike-domain",
+      "text": "Amazon's emails come from addresses ending in amazon.com. This one just has 'amazon' in its name."
+    },
+    {
+      "target": "body",
+      "match": "Hello,",
+      "type": "generic-greeting",
+      "text": "No name. Real Amazon order emails greet you by name."
+    },
+    {
+      "target": "body",
+      "match": "$1,599.00",
+      "type": "unexpected",
+      "text": "An expensive order you didn't place, shipping to a stranger, is bait. It's meant to make you panic."
+    },
+    {
+      "target": "body",
+      "match": "immediately",
+      "type": "urgency",
+      "text": "Pressure to act before you check your account."
+    },
+    {
+      "target": "body",
+      "match": "(614) 555-0142",
+      "type": "callback",
+      "text": "The real goal is getting you on the phone. Check orders in the Amazon app yourself; never call a number from an unexpected email."
+    },
+    {
+      "target": "link",
+      "match": "https://www.amazon.com/your-orders",
+      "type": "link-mismatch",
+      "text": "The link text shows amazon.com, but hover over it (or long-press on a phone) and it really goes to amazon-orders-support.example. A link's text can say anything."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Fake order confirmations are designed to scare you into calling. On the phone, a friendly 'Amazon agent' offers to cancel the order, then asks you to install a screen-sharing app like AnyDesk 'to process the refund'. Next they claim they refunded you too much by mistake and ask you to send the difference back, often with gift cards. This is especially common against older adults. The quick check: open Your Orders in the Amazon app. If the order isn't there, the email is fake.",
+  "correct_action": "Don't call or click. Open the Amazon app or type amazon.com yourself and look at Your Orders. If there's no such order, delete the email.",
+  "follow_up": {
+    "question": "Suppose you called the number. The 'agent' asks you to install an app called AnyDesk so they can cancel the order for you. What do you do?",
+    "options": [
+      {
+        "text": "Install it, since they're helping you get a refund",
+        "correct": false,
+        "feedback": "That gives a stranger control of your computer, including your bank account if you sign in while they're connected."
+      },
+      {
+        "text": "Hang up. Canceling an order never requires someone to control your computer",
+        "correct": true,
+        "feedback": "Yes. If you already installed something, disconnect from the internet, uninstall it, and call your bank."
+      },
+      {
+        "text": "Install it, but watch everything they do",
+        "correct": false,
+        "feedback": "They can black out your screen so you can't see what they're doing."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

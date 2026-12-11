@@ -1,0 +1,86 @@
+{
+  "id": "bank-005",
+  "title": "Zelle access paused text",
+  "category": "payment-scam",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "brand": "wellsfargo",
+  "context": "You bank with Wells Fargo and sometimes use Zelle in the Wells Fargo app.",
+  "sender_name": "+1 (380) 555-0126",
+  "sender_address": "+1 (380) 555-0126",
+  "subject": null,
+  "received_at": "6:12 AM",
+  "body": "Zelle Notice: For your security, your Zelle access with Wells Fargo has been paused due to unusual activity. Sign in within 12 hours to keep sending and receiving money: [[wellsfargo.com-zelle-verify.example]]",
+  "links": [
+    {
+      "label": "wellsfargo.com-zelle-verify.example",
+      "url": "https://wellsfargo.com-zelle-verify.example/login"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (380) 555-0126",
+      "type": "unknown-number",
+      "text": "A random 10-digit number, not the short code your bank's real alerts come from."
+    },
+    {
+      "target": "body",
+      "match": "Zelle Notice",
+      "type": "authority-claim",
+      "text": "Two names you trust at the start of the text prove nothing. Anyone can type them."
+    },
+    {
+      "target": "body",
+      "match": "has been paused",
+      "type": "threat",
+      "text": "Losing access to your money is scary. That's the point."
+    },
+    {
+      "target": "body",
+      "match": "within 12 hours",
+      "type": "urgency",
+      "text": "A deadline to make you act before you check."
+    },
+    {
+      "target": "link",
+      "match": "wellsfargo.com-zelle-verify.example",
+      "type": "lookalike-domain",
+      "text": "It starts with wellsfargo.com, but a web address is read from the right. This one ends in com-zelle-verify.example, which has nothing to do with Wells Fargo."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "No account ending, no payment amount, no name. Just \"unusual activity\"."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "This text sends you to a fake Wells Fargo sign-in page. Whatever you type there (username, password, and the one-time code they'll trigger next) goes straight to the scammers, who then send your money out with Zelle. The trick here is the web address: it begins with \"wellsfargo.com\" so a quick glance looks fine. The part that matters is the end, just before the first slash.",
+  "correct_action": "Don't tap the link. Open the Wells Fargo app yourself, or call the number on the back of your card. If Zelle really were paused, it would say so in the app. Forward the text to 7726 (SPAM), then delete it.",
+  "follow_up": {
+    "question": "Which part of a web address tells you who really owns the site?",
+    "options": [
+      {
+        "text": "The very beginning, right after https://",
+        "correct": false,
+        "feedback": "Scammers put trusted names at the start because that's where people look."
+      },
+      {
+        "text": "The last part before the first slash (like wellsfargo.com or com-zelle-verify.example)",
+        "correct": true,
+        "feedback": "Right. Read it from the right: the end of the name is who owns it."
+      },
+      {
+        "text": "Whether it has a padlock icon",
+        "correct": false,
+        "feedback": "Scam sites get padlocks too. The padlock only means the connection is encrypted."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

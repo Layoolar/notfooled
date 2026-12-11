@@ -1,0 +1,88 @@
+{
+  "id": "invest-001",
+  "title": "Crypto mentor text",
+  "category": "investment-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "context": null,
+  "sender_name": "+1 (305) 555-0177",
+  "sender_address": "+1 (305) 555-0177",
+  "subject": null,
+  "received_at": "6:40 PM",
+  "body": "Hi! I'm Amanda, a crypto trading mentor. My students make $500-$2,000 a DAY following my signals. 100% guaranteed profits, SEC registered. Only 10 spots left this week! Message me on WhatsApp to get started: [[wa.example/amanda-trades]]",
+  "links": [
+    {
+      "label": "wa.example/amanda-trades",
+      "url": "https://wa.example/amanda-trades"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (305) 555-0177",
+      "type": "unknown-number",
+      "text": "A stranger's number, with an offer you never asked for."
+    },
+    {
+      "target": "body",
+      "match": "$500-$2,000 a DAY",
+      "type": "too-good-to-be-true",
+      "text": "Impossible returns. Nothing legitimate pays like this."
+    },
+    {
+      "target": "body",
+      "match": "100% guaranteed profits",
+      "type": "too-good-to-be-true",
+      "text": "No real investment can guarantee profit. Anyone who says so is lying."
+    },
+    {
+      "target": "body",
+      "match": "SEC registered",
+      "type": "authority-claim",
+      "text": "Anyone can claim this. You can look up real advisers on investor.gov in under a minute."
+    },
+    {
+      "target": "body",
+      "match": "Only 10 spots left this week!",
+      "type": "urgency",
+      "text": "Fake scarcity to make you decide before you think."
+    },
+    {
+      "target": "link",
+      "match": "wa.example/amanda-trades",
+      "type": "off-platform",
+      "text": "Moves you to WhatsApp, where they can work on you privately, often for weeks."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Investment scams, mostly involving crypto, cause bigger losses than any other kind of fraud reported to the FBI. They often start with a friendly stranger and a private chat, then a slick 'trading platform' that shows your money growing. Small early withdrawals may even work, to build trust. When you try to take out a large amount, there are suddenly 'taxes' or 'fees' to pay first, and the money is gone.",
+  "correct_action": "Don't reply or move to WhatsApp. Check any adviser at investor.gov, and never send money to someone you've only met online.",
+  "follow_up": {
+    "question": "A friend says they joined, made $3,000, and actually withdrew some of it. Does that make it safe?",
+    "options": [
+      {
+        "text": "Yes, that proves it works",
+        "correct": false,
+        "feedback": "Letting early withdrawals through is how these scams build trust."
+      },
+      {
+        "text": "No. These scams let small withdrawals through to build trust, then block the big ones",
+        "correct": true,
+        "feedback": "Right. The 'profits' on the screen are just numbers they control."
+      },
+      {
+        "text": "Invest a small amount first to test it",
+        "correct": false,
+        "feedback": "That's how they pull people in. A small win makes the next, bigger deposit feel safe."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows crypto investment scams described by the FTC.",
+  "source_url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

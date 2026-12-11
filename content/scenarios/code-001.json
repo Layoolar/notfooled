@@ -1,0 +1,68 @@
+{
+  "id": "code-001",
+  "title": "Amazon sign-in code text",
+  "category": "account-takeover",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": false,
+  "context": "You're signing in to Amazon on your laptop and just asked for a code to be texted to you. Your Amazon codes always come from this short code.",
+  "sender_name": "03421",
+  "sender_address": "03421",
+  "subject": null,
+  "received_at": "12:03 PM",
+  "body": "482913 is your Amazon verification code. Don't share it with anyone. If you didn't request this code, you can ignore this message.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "03421",
+      "type": "known-sender",
+      "text": "The same short code your Amazon codes always come from."
+    },
+    {
+      "target": "body",
+      "match": "482913",
+      "type": "matches-your-action",
+      "text": "You just asked for a code, and here it is, seconds later."
+    },
+    {
+      "target": "body",
+      "match": "Don't share it with anyone",
+      "type": "no-request",
+      "text": "It tells you not to share it. Real code messages always do."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No link and no request. You type the code into the page where you started signing in."
+    }
+  ],
+  "explanation": "This is a normal sign-in code. One-time codes are safe in only one direction: you type them into the website or app you're signing in to yourself. The moment anyone asks you to read one out, by phone, text or chat, it's a scam, no matter who they say they are.",
+  "correct_action": "Type the code into Amazon on your laptop. Never read it to anyone.",
+  "follow_up": {
+    "question": "Later that day, you get a code you didn't ask for. A minute later, 'Amazon support' calls and asks you to read it to them to 'secure your account'. What's happening?",
+    "options": [
+      {
+        "text": "Amazon is checking your account. Read them the code",
+        "correct": false,
+        "feedback": "No real company calls you to ask for a code. That code would let them into your account."
+      },
+      {
+        "text": "Someone has your password and is trying to sign in. Hang up, don't share the code, and change your password",
+        "correct": true,
+        "feedback": "Exactly. The code is the only thing stopping them. Change your password from the app or website yourself."
+      },
+      {
+        "text": "Ignore the call but reply to the text with STOP",
+        "correct": false,
+        "feedback": "Stopping texts doesn't help. Someone has your password, so change it."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

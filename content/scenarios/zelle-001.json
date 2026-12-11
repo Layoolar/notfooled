@@ -1,0 +1,69 @@
+{
+  "id": "zelle-001",
+  "title": "Zelle 'sent by mistake'",
+  "category": "payment-scam",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "context": "You check your bank app. Zelle shows a $500 payment from someone you don't know.",
+  "sender_name": "+1 (469) 555-0158",
+  "sender_address": "+1 (469) 555-0158",
+  "subject": null,
+  "received_at": "5:22 PM",
+  "body": "Hi! I'm so sorry, I accidentally sent you $500 on Zelle. It was meant for my landlord and now I can't pay rent 😢 Could you please send it back? Please send it to my sister's number instead, (469) 555-0193, my account is frozen. God bless you!",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (469) 555-0158",
+      "type": "unknown-number",
+      "text": "A stranger who somehow has your number and your Zelle details."
+    },
+    {
+      "target": "body",
+      "match": "accidentally sent you $500",
+      "type": "unexpected",
+      "text": "Money from a stranger is often stolen. If the real owner reports it, the bank takes it back from you."
+    },
+    {
+      "target": "body",
+      "match": "now I can't pay rent 😢",
+      "type": "urgency",
+      "text": "A sad story to make you feel guilty and act fast."
+    },
+    {
+      "target": "body",
+      "match": "send it to my sister's number instead",
+      "type": "personal-account",
+      "text": "Asking you to send it to a different person is the giveaway. That's how you lose your own $500."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "The money in your account is real, which is what makes this convincing. But it was probably sent from a stolen account. If you send $500 to the 'sister', and then the original payment is reversed as fraud, the $500 that leaves your account is your own money. Zelle payments are almost impossible to get back.",
+  "correct_action": "Don't send anything. Call your bank using the number on your card and tell them you received money you didn't expect. Let the bank return it. Don't reply to the text.",
+  "follow_up": {
+    "question": "What's the safest way to handle money you didn't expect to receive?",
+    "options": [
+      {
+        "text": "Send it straight back to the person who sent it",
+        "correct": false,
+        "feedback": "Even sending it back yourself can go wrong if the payment came from a stolen account."
+      },
+      {
+        "text": "Contact your bank and let them handle it",
+        "correct": true,
+        "feedback": "Yes. The bank can return it properly, and you're protected if it turns out to be fraud."
+      },
+      {
+        "text": "Keep it. It's their mistake",
+        "correct": false,
+        "feedback": "If it was stolen, the bank will take it back anyway. Keeping it can also be illegal."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

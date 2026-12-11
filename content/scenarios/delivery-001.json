@@ -1,0 +1,93 @@
+{
+  "id": "delivery-001",
+  "title": "USPS package on hold",
+  "category": "delivery-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "context": "You're waiting for a package you ordered online.",
+  "sender_name": "+1 (209) 555-0182",
+  "sender_address": "+1 (209) 555-0182",
+  "subject": null,
+  "received_at": "11:06 AM",
+  "body": "USPS: Your package is on hold at our warehouse due to an incomplete address. Please update your details within 12 hours or it will be returned to sender: [[usps.redelivery-center.example/us]]\n\n(Please reply Y, then exit and reopen this message to activate the link.)",
+  "links": [
+    {
+      "label": "usps.redelivery-center.example/us",
+      "url": "https://usps.redelivery-center.example/us"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (209) 555-0182",
+      "type": "unknown-number",
+      "text": "Sent from a random 10-digit number."
+    },
+    {
+      "target": "body",
+      "match": "USPS",
+      "type": "authority-claim",
+      "text": "Using the USPS name proves nothing. USPS only texts you if you signed up for updates with a tracking number, and those texts don't contain links."
+    },
+    {
+      "target": "body",
+      "match": "incomplete address",
+      "type": "vague-details",
+      "text": "A vague problem, so it fits anyone who's expecting a package."
+    },
+    {
+      "target": "body",
+      "match": "within 12 hours",
+      "type": "urgency",
+      "text": "A deadline to rush you."
+    },
+    {
+      "target": "link",
+      "match": "usps.redelivery-center.example/us",
+      "type": "lookalike-domain",
+      "text": "Read web addresses from the right: this site is really redelivery-center.example. The 'usps.' at the start is decoration. The real site is usps.com."
+    },
+    {
+      "target": "body",
+      "match": "reply Y, then exit and reopen this message",
+      "type": "reply-trick",
+      "text": "iPhones turn off links in texts from unknown senders. Replying turns the link on, and tells the scammer your number is active."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "No tracking number, no sender, no item. They don't know what you ordered."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Fake USPS texts are among the most common scam texts in the US. The fake site asks you to 'update your address' and pay a tiny redelivery fee, often under a dollar, so you'll type in your card number. They then use or sell your card details. It works because almost everyone is waiting for a package at any given time.",
+  "correct_action": "Don't tap the link or reply. Track packages at usps.com using the tracking number from the seller. Forward the text to 7726 (SPAM) to report it to your phone carrier, then delete it.",
+  "follow_up": {
+    "question": "Why does the text ask you to reply 'Y' before tapping the link?",
+    "options": [
+      {
+        "text": "To confirm your delivery address",
+        "correct": false,
+        "feedback": "Replying 'Y' confirms nothing about your address."
+      },
+      {
+        "text": "Because iPhones disable links from unknown senders, and replying turns the link on and shows your number is active",
+        "correct": true,
+        "feedback": "Exactly. It's a workaround for a safety feature that was protecting you."
+      },
+      {
+        "text": "It's a normal USPS security step",
+        "correct": false,
+        "feedback": "USPS never asks you to reply to activate a link."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows package-delivery texts described by the U.S. Postal Inspection Service.",
+  "source_url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

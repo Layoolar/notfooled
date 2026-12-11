@@ -1,0 +1,114 @@
+{
+  "_note": "Real brands are named (nominative use) so learners recognize what scammers impersonate. We use plain-text wordmarks in brand colors, never official logo files. Scam links use .example domains so nothing can resolve; real messages may show the company's real official domain. Phone numbers use 555-0100 to 555-0199, the range reserved for fiction. SMS short codes start with 0, which real US short codes never do, so none belongs to a real company.",
+  "persona": {
+    "name": "Jordan Taylor",
+    "city": "Columbus, Ohio",
+    "notes": "The learner plays Jordan. Legitimate messages address Jordan by name; scams usually don't."
+  },
+  "brands": {
+    "wellsfargo": {
+      "name": "Wells Fargo",
+      "real": true,
+      "official_domain": "wellsfargo.com",
+      "color": "#D71E28",
+      "text_color": "#FFCD41",
+      "wordmark": "WELLS FARGO"
+    },
+    "amazon": {
+      "name": "Amazon",
+      "real": true,
+      "official_domain": "amazon.com",
+      "color": "#232F3E",
+      "text_color": "#FFFFFF",
+      "wordmark": "amazon"
+    },
+    "usps": {
+      "name": "USPS",
+      "real": true,
+      "official_domain": "usps.com",
+      "color": "#333366",
+      "text_color": "#FFFFFF",
+      "wordmark": "UNITED STATES POSTAL SERVICE"
+    },
+    "irs": {
+      "name": "Internal Revenue Service",
+      "real": true,
+      "official_domain": "irs.gov",
+      "color": "#1C3F6E",
+      "text_color": "#FFFFFF",
+      "wordmark": "IRS"
+    },
+    "brightfield": {
+      "name": "Brightfield Energy",
+      "real": false,
+      "official_domain": "brightfieldenergy.example",
+      "color": "#0F766E",
+      "text_color": "#FFFFFF",
+      "wordmark": "Brightfield Energy",
+      "notes": "Fictional employer, so no real company is accused of running a job scam."
+    },
+    "paypal": {
+      "name": "PayPal",
+      "real": true,
+      "official_domain": "paypal.com",
+      "color": "#003087",
+      "text_color": "#FFFFFF",
+      "wordmark": "PayPal"
+    },
+    "apple": {
+      "name": "Apple / iCloud",
+      "real": true,
+      "official_domain": "apple.com",
+      "color": "#1D1D1F",
+      "text_color": "#FFFFFF",
+      "wordmark": "iCloud"
+    },
+    "ssa": {
+      "name": "Social Security Administration",
+      "real": true,
+      "official_domain": "ssa.gov",
+      "color": "#112E51",
+      "text_color": "#FFFFFF",
+      "wordmark": "SOCIAL SECURITY ADMINISTRATION"
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "real": true,
+      "official_domain": "microsoft.com",
+      "color": "#2F2F2F",
+      "text_color": "#FFFFFF",
+      "wordmark": "Microsoft"
+    },
+    "walmart": {
+      "name": "Walmart",
+      "real": true,
+      "official_domain": "walmart.com",
+      "color": "#0071CE",
+      "text_color": "#FFC220",
+      "wordmark": "Walmart"
+    },
+    "fedex": {
+      "name": "FedEx",
+      "real": true,
+      "official_domain": "fedex.com",
+      "color": "#4D148C",
+      "text_color": "#FF6600",
+      "wordmark": "FedEx"
+    },
+    "riverbend": {
+      "name": "Riverbend Electric",
+      "real": false,
+      "official_domain": "riverbendelectric.example",
+      "color": "#B45309",
+      "text_color": "#FFFFFF",
+      "wordmark": "Riverbend Electric",
+      "notes": "Fictional utility, so no real company is named in a shut-off scam."
+    }
+  },
+  "short_codes": {
+    "_note": "Fictional SMS short codes used by real-message scenarios.",
+    "wellsfargo": "04528",
+    "usps": "06734",
+    "amazon": "03421"
+  }
+}

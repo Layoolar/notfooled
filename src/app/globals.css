@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Slightly larger base size (17px) for older eyes. Everything in rem scales with it. */
+html {
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 2px;
+}
+
+@media print {
+  html {
+    font-size: 12pt;
+  }
+  body {
+    background: white;
+  }
+}

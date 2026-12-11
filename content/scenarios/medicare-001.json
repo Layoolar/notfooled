@@ -1,0 +1,81 @@
+{
+  "id": "medicare-001",
+  "title": "New Medicare card text",
+  "category": "medicare-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "context": "You're on Medicare and your card is in your wallet.",
+  "sender_name": "+1 (614) 555-0133",
+  "sender_address": "+1 (614) 555-0133",
+  "subject": null,
+  "received_at": "10:05 AM",
+  "body": "MEDICARE NOTICE: Your new Medicare card with a security chip is ready. Your current card expires 12/31 and you could lose coverage. To get your new card, reply with your Medicare number and date of birth, or call (614) 555-0133.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (614) 555-0133",
+      "type": "unknown-number",
+      "text": "A random phone number, not Medicare. Medicare doesn't text you out of the blue."
+    },
+    {
+      "target": "body",
+      "match": "MEDICARE NOTICE",
+      "type": "authority-claim",
+      "text": "Capital letters and an official name prove nothing."
+    },
+    {
+      "target": "body",
+      "match": "with a security chip",
+      "type": "unexpected",
+      "text": "Medicare cards don't have chips. There's no new card you need to \"get\"."
+    },
+    {
+      "target": "body",
+      "match": "you could lose coverage",
+      "type": "threat",
+      "text": "The fear of losing health coverage is the hook."
+    },
+    {
+      "target": "body",
+      "match": "reply with your Medicare number and date of birth",
+      "type": "asks-for-secrets",
+      "text": "Your Medicare number is as valuable to scammers as a credit card. Medicare won't text to ask for it."
+    },
+    {
+      "target": "body",
+      "match": "call (614) 555-0133",
+      "type": "callback",
+      "text": "The number goes to the scammers, not to Medicare."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Scammers use Medicare numbers to bill Medicare for services and equipment you never got, which can cause problems with your own care and records later. Medicare won't call, text or email you uninvited to ask for your Medicare number. If your card really needs replacing, you can request one yourself at medicare.gov or by calling 1-800-MEDICARE.",
+  "correct_action": "Don't reply or call. Delete the text. If you're worried about your card, sign in at medicare.gov or call 1-800-MEDICARE yourself. If you shared your number, call 1-800-MEDICARE and your local Senior Medicare Patrol (SMP), and check your Medicare statements for services you didn't get.",
+  "follow_up": {
+    "question": "Someone calls saying they're from Medicare and already knows your name and address. Does that make the call real?",
+    "options": [
+      {
+        "text": "Yes, only Medicare would know that",
+        "correct": false,
+        "feedback": "Names and addresses are easy to buy. Knowing them proves nothing."
+      },
+      {
+        "text": "No. Hang up and call 1-800-MEDICARE yourself if you want to check",
+        "correct": true,
+        "feedback": "Right. Calling back on a number you look up yourself is always safe."
+      },
+      {
+        "text": "Only if they ask for my number politely",
+        "correct": false,
+        "feedback": "Politeness is part of the act. Medicare won't call to ask for your number."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

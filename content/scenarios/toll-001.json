@@ -1,0 +1,93 @@
+{
+  "id": "toll-001",
+  "title": "Unpaid toll text",
+  "category": "toll-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "context": "You drove on the Ohio Turnpike last week and paid tolls with your E-ZPass.",
+  "sender_name": "+1 (445) 555-0161",
+  "sender_address": "+1 (445) 555-0161",
+  "subject": null,
+  "received_at": "8:47 AM",
+  "body": "E-ZPass Notice: You have an unpaid toll balance of $6.99. To avoid a late fee of $50.00 and further action, please pay by 12/13/2026: [[ezpass-ohio-tollpay.example/pay]]",
+  "links": [
+    {
+      "label": "ezpass-ohio-tollpay.example/pay",
+      "url": "https://ezpass-ohio-tollpay.example/pay"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (445) 555-0161",
+      "type": "unknown-number",
+      "text": "A random 10-digit number, not your toll agency's official account or app."
+    },
+    {
+      "target": "body",
+      "match": "E-ZPass Notice",
+      "type": "authority-claim",
+      "text": "Putting a real toll name at the start proves nothing. Anyone can type it."
+    },
+    {
+      "target": "body",
+      "match": "$6.99",
+      "type": "too-good-to-be-true",
+      "text": "A tiny amount so you'll pay without thinking. The real target is your card number."
+    },
+    {
+      "target": "body",
+      "match": "late fee of $50.00 and further action",
+      "type": "threat",
+      "text": "A big penalty and a vague threat over a $7 toll, to make you panic."
+    },
+    {
+      "target": "body",
+      "match": "pay by 12/13/2026",
+      "type": "urgency",
+      "text": "Two days to pay: enough to rush you, not enough to check."
+    },
+    {
+      "target": "link",
+      "match": "ezpass-ohio-tollpay.example/pay",
+      "type": "lookalike-domain",
+      "text": "Not an official toll website. It just has 'ezpass' in a different name."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "No license plate, no date, no toll location. A real notice says which trip it's for."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Unpaid-toll texts have become one of the most common scam texts in the US, and the FBI has publicly warned about them. They work because so many people really do drive on toll roads, so the text feels plausible. The small amount makes it seem harmless, but the payment page collects your card number, and sometimes your driver's license number too.",
+  "correct_action": "Don't tap the link. Check your balance by typing your toll agency's website into your browser yourself, or in its official app. Forward the text to 7726 (SPAM), then delete it.",
+  "follow_up": {
+    "question": "You really did drive on a toll road last week. Does that make this text more likely to be real?",
+    "options": [
+      {
+        "text": "Yes, the timing matches",
+        "correct": false,
+        "feedback": "Scammers send these to millions of people. Plenty of them drove on a toll road recently, just by chance."
+      },
+      {
+        "text": "No. Check your account on the toll agency's own website instead",
+        "correct": true,
+        "feedback": "Right. A real balance will be there, with the date and plate it's for."
+      },
+      {
+        "text": "Only if the amount is small",
+        "correct": false,
+        "feedback": "The small amount is part of the trick. It's your card details they're after."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows unpaid-toll texts reported to the FBI in 2024.",
+  "source_url": "https://www.ic3.gov/PSA/2024/PSA240412",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

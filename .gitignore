@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.vercel
+
+# Private planning docs (kept local, not published)
+MARKETING.md
+MVP_PLAN.md
+PROJECT_PLAN.md

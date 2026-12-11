@@ -1,0 +1,64 @@
+{
+  "id": "romance-001",
+  "title": "'Wrong number' dinner text",
+  "category": "romance-scam",
+  "channel": "sms",
+  "difficulty": "intermediate",
+  "is_scam": true,
+  "context": null,
+  "sender_name": "+1 (757) 555-0129",
+  "sender_address": "+1 (757) 555-0129",
+  "subject": null,
+  "received_at": "8:12 PM",
+  "body": "Hi Jessica, it's Daniel from the conference last week. Are we still on for dinner Saturday at 7? I made the reservation 😊",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (757) 555-0129",
+      "type": "unknown-number",
+      "text": "A number you don't know."
+    },
+    {
+      "target": "body",
+      "match": "Hi Jessica",
+      "type": "unexpected",
+      "text": "You're not Jessica. 'Wrong number' texts are one of the most common openers for long-running scams."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "It asks for nothing, yet. The scam comes weeks later, after they've become your 'friend'."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Not every wrong-number text is a scam, but many are the start of a long con. If you reply 'wrong number', they apologize, are charming, and keep chatting. Over weeks they build a friendship or romance, then mention a can't-miss crypto investment, or ask for help with an emergency. Because the first message asks for nothing, it slips past people's guard. You lose nothing by not replying.",
+  "correct_action": "Don't reply, not even to say 'wrong number'. Block the number and delete the text.",
+  "follow_up": {
+    "question": "Suppose you replied 'Sorry, wrong number.' They say you seem kind and ask to stay friends. A week later they mention how much they've made in crypto. What's happening?",
+    "options": [
+      {
+        "text": "You've made a new friend who wants to help",
+        "correct": false,
+        "feedback": "That's exactly how it's designed to feel."
+      },
+      {
+        "text": "It's a scam that builds trust first, then pushes a fake investment",
+        "correct": true,
+        "feedback": "Yes. These are sometimes called 'pig butchering' scams, and losses can run to life savings."
+      },
+      {
+        "text": "It's safe as long as you never meet in person",
+        "correct": false,
+        "feedback": "They never intend to meet. The whole scam happens by text."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows \"wrong number\" texts described by the FTC.",
+  "source_url": "https://consumer.ftc.gov/consumer-alerts/2024/05/why-its-not-rude-ignore-hi-how-are-you-text-messages-strangers",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "bank-003",
+  "title": "Wells Fargo purchase alert",
+  "category": "bank-impersonation",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": false,
+  "context": "You just paid $47.50 with your Wells Fargo debit card at Target in Columbus. Your Wells Fargo alerts always come from this same short code.",
+  "sender_name": "04528",
+  "sender_address": "04528",
+  "subject": null,
+  "received_at": "2:21 PM",
+  "body": "Wells Fargo: Card ending 4821 was used for $47.50 at TARGET COLUMBUS OH on 12/11 at 2:21 PM. If this wasn't you, call the number on the back of your card. Reply STOP to cancel alerts.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "04528",
+      "type": "known-sender",
+      "text": "It comes from the short code your real alerts always use, not a random 10-digit number."
+    },
+    {
+      "target": "body",
+      "match": "$47.50 at TARGET COLUMBUS OH",
+      "type": "matches-your-action",
+      "text": "It matches the purchase you just made: same amount, store and time."
+    },
+    {
+      "target": "body",
+      "match": "Card ending 4821",
+      "type": "specific-details",
+      "text": "It names your card by its last four digits."
+    },
+    {
+      "target": "body",
+      "match": "call the number on the back of your card",
+      "type": "points-to-app",
+      "text": "It sends you to a number you already have, not one in the message."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "It doesn't ask you to do anything: no link, no reply, no 'verify'."
+    }
+  ],
+  "explanation": "This is a normal purchase alert. It matches what you just did, comes from your bank's usual short code, has no link, and doesn't ask you for anything. One thing to remember: texts and screenshots can be faked (fake 'payment sent' screenshots are a common trick on sellers), so the real proof is always your balance in your bank app.",
+  "correct_action": "Nothing to do. If an alert ever shows a purchase you don't recognize, check the app and call the number on the back of your card.",
+  "follow_up": {
+    "question": "You're selling a couch on Facebook Marketplace. The buyer sends a screenshot showing they paid you $350 with Zelle. What should you do before handing it over?",
+    "options": [
+      {
+        "text": "Check that the screenshot shows your name",
+        "correct": false,
+        "feedback": "Screenshots are easy to fake or edit."
+      },
+      {
+        "text": "Open your bank app and confirm the money has actually arrived",
+        "correct": true,
+        "feedback": "Yes. The only proof of payment is your real balance."
+      },
+      {
+        "text": "Ask the buyer to forward you the Zelle confirmation email",
+        "correct": false,
+        "feedback": "Fake 'Zelle' emails are a known trick, often saying the payment is 'pending' until you send money first."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "shop-003",
+  "title": "Free $500 Walmart gift card",
+  "category": "online-shopping",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "walmart",
+  "context": "You shop at Walmart now and then.",
+  "sender_name": "Walmart Rewards",
+  "sender_address": "winner@walmart-customer-rewards.example",
+  "subject": "Congratulations! You've been selected for a $500 Walmart Gift Card",
+  "received_at": "1:37 PM",
+  "body": "Dear Valued Shopper,\n\nAs a thank-you for shopping with us, you have been selected to receive a $500 Walmart Gift Card!\n\nTo claim it, just answer 4 quick questions about your shopping experience and pay a small shipping fee of $4.95.\n\n[[Claim my $500 gift card]]\n\nThis offer expires in 15 minutes and is limited to the first 100 shoppers.\n\nWalmart Customer Rewards Team",
+  "links": [
+    {
+      "label": "Claim my $500 gift card",
+      "url": "https://walmart-customer-rewards.example/claim?survey=4q"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "walmart-customer-rewards.example",
+      "type": "lookalike-domain",
+      "text": "Not walmart.com. Walmart's name is just part of a different address."
+    },
+    {
+      "target": "subject",
+      "match": "You've been selected for a $500 Walmart Gift Card",
+      "type": "too-good-to-be-true",
+      "text": "$500 for answering 4 questions? Stores don't hand out prizes you never entered."
+    },
+    {
+      "target": "body",
+      "match": "Dear Valued Shopper",
+      "type": "generic-greeting",
+      "text": "No name. A real store knows who you are."
+    },
+    {
+      "target": "body",
+      "match": "pay a small shipping fee of $4.95",
+      "type": "upfront-fee",
+      "text": "A real prize never costs money. The fee is how they get your card number, often for hidden monthly charges."
+    },
+    {
+      "target": "body",
+      "match": "expires in 15 minutes",
+      "type": "urgency",
+      "text": "A countdown so you don't stop to check."
+    },
+    {
+      "target": "body",
+      "match": "limited to the first 100 shoppers",
+      "type": "urgency",
+      "text": "\"Only a few left\" adds pressure."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Fake prize surveys use a famous store's name to get your card details. The \"small fee\" is the trap. The fine print, if there is any, usually signs you up for expensive monthly subscriptions, and your card number can be sold to other scammers. Real stores don't email surprise prizes that you have to pay to collect.",
+  "correct_action": "Don't click. Delete the email. If you want to check for real offers, open the store's own app or type walmart.com yourself. If you already paid, call your card company and ask them to block further charges.",
+  "follow_up": {
+    "question": "You already paid the $4.95. What should you do first?",
+    "options": [
+      {
+        "text": "Wait to see if the gift card arrives",
+        "correct": false,
+        "feedback": "It won't, and new charges may appear in the meantime."
+      },
+      {
+        "text": "Call your card company using the number on your card",
+        "correct": true,
+        "feedback": "Right. Tell them it was a scam. They can block more charges and send you a new card."
+      },
+      {
+        "text": "Reply to the email and ask for a refund",
+        "correct": false,
+        "feedback": "Replying only tells the scammers your email works. Go to your card company instead."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

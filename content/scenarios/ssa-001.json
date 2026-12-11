@@ -1,0 +1,94 @@
+{
+  "id": "ssa-001",
+  "title": "SSN suspended email",
+  "category": "government-impersonation",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "ssa",
+  "context": null,
+  "sender_name": "Social Security Administration",
+  "sender_address": "case.notice@ssa-gov-enforcement.example",
+  "subject": "URGENT: Your Social Security number has been suspended",
+  "received_at": "9:31 AM",
+  "body": "Case ID: SSA-77-4471-C\n\nDear Citizen,\n\nThis is to inform you that your Social Security number has been suspended due to suspicious activity. Our investigation found your SSN linked to fraudulent bank accounts and drug trafficking in El Paso, Texas.\n\nTo avoid legal action and an arrest warrant being issued in your name, you must contact our enforcement office within 24 hours at (915) 555-0114.\n\nPlease see the attached legal notice.\n\nOffice of the Inspector General\nSocial Security Administration",
+  "links": [],
+  "attachments": [
+    {
+      "filename": "SSA_Legal_Notice_4471.pdf"
+    }
+  ],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "ssa-gov-enforcement.example",
+      "type": "lookalike-domain",
+      "text": "Social Security's website is ssa.gov. This address just has 'ssa-gov' inside a different name."
+    },
+    {
+      "target": "body",
+      "match": "Dear Citizen",
+      "type": "generic-greeting",
+      "text": "They don't know your name."
+    },
+    {
+      "target": "body",
+      "match": "has been suspended",
+      "type": "threat",
+      "text": "Social Security numbers can't be suspended. This is made up to scare you."
+    },
+    {
+      "target": "body",
+      "match": "arrest warrant",
+      "type": "threat",
+      "text": "Social Security won't threaten you with arrest. Scary accusations are meant to stop you from thinking clearly."
+    },
+    {
+      "target": "body",
+      "match": "within 24 hours",
+      "type": "urgency",
+      "text": "A deadline to stop you from talking to anyone first."
+    },
+    {
+      "target": "body",
+      "match": "(915) 555-0114",
+      "type": "callback",
+      "text": "The goal is to get you on the phone with a fake 'agent'."
+    },
+    {
+      "target": "attachment",
+      "match": "SSA_Legal_Notice_4471.pdf",
+      "type": "suspicious-link",
+      "text": "Unexpected attachments can carry malware, or fake 'official' documents with seals and signatures. Don't open them."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Social Security numbers are never 'suspended', and Social Security won't threaten you with arrest or demand immediate payment. On the phone, the fake agent says your money is at risk and tells you to 'protect' it by withdrawing cash, buying gift cards, or moving it to a 'safe' account they control. These scams are aimed heavily at older adults, and the fear of arrest is what makes them work.",
+  "correct_action": "Don't call or open the attachment. Report it at oig.ssa.gov. If you're worried about your Social Security record, call Social Security using the number on ssa.gov, or visit a local office.",
+  "follow_up": {
+    "question": "If you called the number, what would the 'agent' most likely ask you to do?",
+    "options": [
+      {
+        "text": "Withdraw cash or buy gift cards to 'protect' your money or pay a 'fine'",
+        "correct": true,
+        "feedback": "Yes. No government agency takes payment in gift cards, and none asks you to move money to protect it."
+      },
+      {
+        "text": "Visit your local Social Security office",
+        "correct": false,
+        "feedback": "Scammers want to keep you away from anyone real who could stop them."
+      },
+      {
+        "text": "Mail them a copy of your Social Security card",
+        "correct": false,
+        "feedback": "They may ask for details, but the real goal is your money, fast."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows fake \"Social Security number suspended\" emails reported by the SSA Inspector General in 2025.",
+  "source_url": "https://oig.ssa.gov/scam-alerts/2025-11-12-unexpected-letter-text-or-email-from-the-social-security-administration-office-of-inspector-general-think-scam-first/",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

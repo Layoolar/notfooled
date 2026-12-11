@@ -1,0 +1,96 @@
+{
+  "id": "job-001",
+  "title": "Remote job with a check",
+  "category": "job-scam",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "brightfield",
+  "context": "You've applied to lots of remote jobs online this month. You don't remember an interview with Brightfield Energy.",
+  "sender_name": "Brightfield Energy Recruiting",
+  "sender_address": "brightfield.hr.recruiting@freemail.example",
+  "subject": "Job Offer: Remote Data Entry Clerk ($38/hr), Immediate Start",
+  "received_at": "4:15 PM",
+  "body": "Dear Applicant,\n\nCongratulations! After reviewing your resume, our hiring team has selected you for the position of Remote Data Entry Clerk at $38 per hour, no experience required. Your online screening counts as your interview, so no further interview is needed.\n\nTo complete onboarding today, reply with:\n- Full name and home address\n- Social Security number\n- A photo of your driver's license (front and back)\n- Your bank account and routing number for direct deposit\n\nWe will also mail you a check for $2,850 to buy your home office equipment. Deposit it, then send $2,350 to our approved equipment vendor with Zelle. Keep the rest as a signing bonus.\n\nPlease respond within 24 hours to secure your position.\n\nBest regards,\nLinda Morgan\nHR Coordinator\nBrightfield Energy",
+  "links": [],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "freemail.example",
+      "type": "free-email",
+      "text": "A free personal email account, not the company's own domain. Real HR teams email from the company address."
+    },
+    {
+      "target": "body",
+      "match": "Dear Applicant",
+      "type": "generic-greeting",
+      "text": "A real offer letter names you. This was sent to many people at once."
+    },
+    {
+      "target": "body",
+      "match": "$38 per hour, no experience required",
+      "type": "too-good-to-be-true",
+      "text": "High pay for easy work with no experience is the bait."
+    },
+    {
+      "target": "body",
+      "match": "no further interview is needed",
+      "type": "unexpected",
+      "text": "Real jobs include a real interview, by video or in person, before any offer."
+    },
+    {
+      "target": "body",
+      "match": "Social Security number",
+      "type": "asks-for-secrets",
+      "text": "Real employers collect your SSN only after you've accepted a real offer, through secure HR paperwork. Not by email reply before you've talked to anyone."
+    },
+    {
+      "target": "body",
+      "match": "mail you a check for $2,850",
+      "type": "fake-check",
+      "text": "The classic fake check scam. The check bounces days later, after you've sent your money, and you owe your bank the full amount."
+    },
+    {
+      "target": "body",
+      "match": "send $2,350 to our approved equipment vendor with Zelle",
+      "type": "upfront-fee",
+      "text": "Any job that has you send money to someone is a scam. Zelle payments are almost impossible to get back."
+    },
+    {
+      "target": "body",
+      "match": "within 24 hours",
+      "type": "urgency",
+      "text": "The deadline stops you from looking into the company first."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Fake job offers target people who are actively looking for work. This one combines two scams. First, identity theft: your SSN, license and bank details are enough to open accounts or file a fake tax return in your name. Second, a fake check: banks often make deposited money available within a day or two, before the check has actually cleared. When it bounces, the money you sent with Zelle is gone, and you owe the bank.",
+  "correct_action": "Don't reply or send anything. Look up the company's real website yourself and check its careers page. If you've already shared your SSN, go to IdentityTheft.gov and freeze your credit.",
+  "follow_up": {
+    "question": "Why do fake employers mail you a check instead of just asking you for money?",
+    "options": [
+      {
+        "text": "Because the job is real and they trust you",
+        "correct": false,
+        "feedback": "A real employer would never have you forward money to a vendor."
+      },
+      {
+        "text": "Because the check makes it feel safe: it seems like their money, but it bounces after you've sent yours",
+        "correct": true,
+        "feedback": "Exactly. The money 'appears' in your account, but you're the one who loses it when the check bounces."
+      },
+      {
+        "text": "To test that your account works for direct deposit",
+        "correct": false,
+        "feedback": "Direct deposit doesn't need a test check, and never needs you to send money out."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows fake job offers with fake checks described by the FTC.",
+  "source_url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

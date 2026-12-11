@@ -1,0 +1,98 @@
+{
+  "id": "tech-001",
+  "title": "\"Virus detected\" email from Microsoft",
+  "category": "tech-support",
+  "channel": "email",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "microsoft",
+  "context": "You use a Windows laptop at home.",
+  "sender_name": "Microsoft Defender",
+  "sender_address": "security-alert@microsoft-defender-support.example",
+  "subject": "WARNING: 5 threats found on your computer",
+  "received_at": "7:58 PM",
+  "body": "Dear User,\n\nOur security scan has detected 5 threats on your computer, including a Trojan spyware that can steal your banking passwords and photos.\n\nYour Windows license and banking information are at risk. Do NOT turn off or restart your computer.\n\nCall Microsoft Certified Support immediately at (888) 555-0147. A technician will connect to your computer and remove the threats for you.\n\n[[Remove threats now]]\n\nCase ID: MS-77412\nMicrosoft Defender Security Team",
+  "links": [
+    {
+      "label": "Remove threats now",
+      "url": "https://microsoft-defender-support.example/remote-help"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "microsoft-defender-support.example",
+      "type": "lookalike-domain",
+      "text": "Not microsoft.com. Just Microsoft's name inside someone else's web address."
+    },
+    {
+      "target": "body",
+      "match": "Dear User",
+      "type": "generic-greeting",
+      "text": "No name. They don't know who you are."
+    },
+    {
+      "target": "body",
+      "match": "steal your banking passwords and photos",
+      "type": "threat",
+      "text": "Scary details to make you panic before you think."
+    },
+    {
+      "target": "body",
+      "match": "Do NOT turn off or restart your computer",
+      "type": "no-verify",
+      "text": "Telling you not to restart stops you from finding out that nothing is wrong."
+    },
+    {
+      "target": "body",
+      "match": "Call Microsoft Certified Support immediately at (888) 555-0147",
+      "type": "callback",
+      "text": "Microsoft doesn't email you a number to call about viruses. The number goes to the scammers."
+    },
+    {
+      "target": "body",
+      "match": "A technician will connect to your computer",
+      "type": "remote-access",
+      "text": "This is the real goal: control of your computer, and then your bank account."
+    },
+    {
+      "target": "link",
+      "match": "Remove threats now",
+      "type": "suspicious-link",
+      "text": "The button goes to a download page for a remote-control app, not to Microsoft."
+    },
+    {
+      "target": "body",
+      "type": "unexpected",
+      "text": "An email can't scan your computer. Only the security app on the computer itself can tell you about a virus."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Tech support scams start with a scary warning (an email, a pop-up that takes over your screen, or a phone call) and a number to call. The \"technician\" asks you to install a remote-access app, pretends to find problems, then charges hundreds of dollars or asks you to sign in to your bank \"to get a refund\". Microsoft says it doesn't send unrequested messages offering technical support.",
+  "correct_action": "Don't call or click. Delete the email. If you're worried about a virus, open the Windows Security app that's already on your computer and run a scan. Never let someone who contacted you connect to your computer.",
+  "follow_up": {
+    "question": "A pop-up suddenly fills your screen with a loud alarm and says \"Call Microsoft now\". What should you do?",
+    "options": [
+      {
+        "text": "Call the number on the screen",
+        "correct": false,
+        "feedback": "Real virus warnings never include a phone number to call. That number reaches the scammers."
+      },
+      {
+        "text": "Close the browser (or restart the computer) and don't call",
+        "correct": true,
+        "feedback": "Right. It's just a web page made to look frightening. Closing it is enough."
+      },
+      {
+        "text": "Click the pop-up to run the scan",
+        "correct": false,
+        "feedback": "Clicking may download the scammers' software. Close the browser instead."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

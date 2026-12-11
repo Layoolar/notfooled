@@ -1,0 +1,86 @@
+{
+  "id": "delivery-004",
+  "title": "FedEx customs fee text",
+  "category": "delivery-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": true,
+  "brand": "fedex",
+  "context": "You haven't ordered anything from outside the US.",
+  "sender_name": "+1 (252) 555-0189",
+  "sender_address": "+1 (252) 555-0189",
+  "subject": null,
+  "received_at": "4:20 PM",
+  "body": "FedEx: Your international parcel is held at customs. An import fee of $2.99 is due before delivery. Pay within 48 hours or it will be returned to sender: [[fedex-customs-release.example/pay]]",
+  "links": [
+    {
+      "label": "fedex-customs-release.example/pay",
+      "url": "https://fedex-customs-release.example/pay"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "sender_address",
+      "match": "+1 (252) 555-0189",
+      "type": "unknown-number",
+      "text": "A random 10-digit number. Delivery companies don't text from personal numbers."
+    },
+    {
+      "target": "body",
+      "match": "Your international parcel",
+      "type": "unexpected",
+      "text": "You aren't expecting anything from abroad."
+    },
+    {
+      "target": "body",
+      "match": "$2.99",
+      "type": "too-good-to-be-true",
+      "text": "A tiny amount so you won't think twice. They want your card number, not $2.99."
+    },
+    {
+      "target": "body",
+      "match": "within 48 hours",
+      "type": "urgency",
+      "text": "A deadline to rush you."
+    },
+    {
+      "target": "link",
+      "match": "fedex-customs-release.example/pay",
+      "type": "lookalike-domain",
+      "text": "Not fedex.com. Just FedEx's name in a different web address."
+    },
+    {
+      "target": "body",
+      "type": "vague-details",
+      "text": "No tracking number, no sender, no item. A real notice tells you which package it is."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "Fake customs and delivery fee texts are sent to millions of people at once. Some of them happen to be expecting a package, so the timing feels right. The payment page collects your card details. Real customs charges are tied to a tracking number you can check on the carrier's own website.",
+  "correct_action": "Don't tap the link. If you're expecting a package, check its tracking number on fedex.com or in the FedEx app (type it yourself). Forward the text to 7726 (SPAM) and delete it.",
+  "follow_up": {
+    "question": "What's the safest way to check a package you really are expecting?",
+    "options": [
+      {
+        "text": "Tap the link in the text, but don't enter your card",
+        "correct": false,
+        "feedback": "Even visiting a scam site can lead you into giving details. Go to the carrier yourself."
+      },
+      {
+        "text": "Use the tracking number from your order, on the carrier's own website or app",
+        "correct": true,
+        "feedback": "Right. Start from the store's order page or the carrier's app, never from a text."
+      },
+      {
+        "text": "Reply to the text and ask which package it is",
+        "correct": false,
+        "feedback": "Replying tells scammers your number is active, so you'll get more texts."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

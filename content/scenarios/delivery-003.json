@@ -1,0 +1,73 @@
+{
+  "id": "delivery-003",
+  "title": "Amazon delivered text",
+  "category": "delivery-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": false,
+  "context": "The phone case you ordered on Amazon was due today. Your Amazon texts always come from this short code.",
+  "sender_name": "03421",
+  "sender_address": "03421",
+  "subject": null,
+  "received_at": "2:15 PM",
+  "body": "Amazon: Your package with Clear Phone Case was delivered to your front door at 2:14 PM. See photo: [[amazon.com/progress-tracker]]",
+  "links": [
+    {
+      "label": "amazon.com/progress-tracker",
+      "url": "https://www.amazon.com/progress-tracker/package"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "03421",
+      "type": "known-sender",
+      "text": "The same short code your Amazon texts always come from."
+    },
+    {
+      "target": "body",
+      "match": "Clear Phone Case",
+      "type": "matches-your-action",
+      "text": "It's the item you ordered, arriving the day it was due."
+    },
+    {
+      "target": "link",
+      "match": "amazon.com/progress-tracker",
+      "type": "official-domain",
+      "text": "Goes to amazon.com itself, with nothing added before it."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No fee, no deadline, nothing to update. It just tells you the package arrived."
+    }
+  ],
+  "explanation": "This one is real. It names the item you ordered, comes from Amazon's usual short code, and the link goes to amazon.com. It doesn't ask you to pay or confirm anything. Real delivery messages tell you what happened; fake ones tell you there's a problem you must pay to fix.",
+  "correct_action": "Nothing to do, except go get your package.",
+  "follow_up": {
+    "question": "Same day, an email says your Amazon package 'couldn't be delivered' and asks you to confirm your address and pay $1.99. What do you do?",
+    "options": [
+      {
+        "text": "Pay it. You are expecting an Amazon package",
+        "correct": false,
+        "feedback": "Your package was already delivered. Scammers rely on people expecting deliveries."
+      },
+      {
+        "text": "Check Your Orders in the Amazon app, which will show the real delivery status",
+        "correct": true,
+        "feedback": "Yes. The app shows the truth: it was delivered. The email is fake."
+      },
+      {
+        "text": "Reply to the email with your address",
+        "correct": false,
+        "feedback": "You'd be sending your details to a scammer."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

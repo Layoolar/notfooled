@@ -1,0 +1,84 @@
+{
+  "id": "paypal-001",
+  "title": "PayPal invoice email",
+  "category": "payment-scam",
+  "channel": "email",
+  "difficulty": "advanced",
+  "is_scam": true,
+  "abuses_real_service": true,
+  "brand": "paypal",
+  "context": "You have a PayPal account. You don't have a Norton subscription.",
+  "sender_name": "PayPal",
+  "sender_address": "service@paypal.com",
+  "subject": "Invoice from Norton Billing Dept (#INV2-48K7-3QX9)",
+  "received_at": "7:03 AM",
+  "body": "Norton Billing Dept sent you an invoice for $499.99 USD\n\nDue on receipt\n\nNote from seller:\nYour Norton 360 Total Protection plan has been renewed for 3 years and $499.99 will be charged to your account within 24 hours. If you did not authorize this renewal, call our billing department at (614) 555-0178 to cancel and get a full refund.\n\n[[View and Pay Invoice]]\n\nPayPal",
+  "links": [
+    {
+      "label": "View and Pay Invoice",
+      "url": "https://www.paypal.com/invoice/p/#INV2-48K7-3QX9"
+    }
+  ],
+  "attachments": [],
+  "red_flags": [
+    {
+      "target": "body",
+      "match": "Note from seller:",
+      "type": "real-service-abuse",
+      "text": "Everything after this line was written by the 'seller', who can be anyone with a free PayPal account. PayPal just delivered it."
+    },
+    {
+      "target": "body",
+      "match": "renewed for 3 years",
+      "type": "unexpected",
+      "text": "You don't have this subscription. A surprise charge is the bait."
+    },
+    {
+      "target": "body",
+      "match": "$499.99 will be charged to your account",
+      "type": "threat",
+      "text": "An invoice isn't a charge. Nothing is taken unless you choose to pay it."
+    },
+    {
+      "target": "body",
+      "match": "within 24 hours",
+      "type": "urgency",
+      "text": "A deadline to make you call before you think."
+    },
+    {
+      "target": "body",
+      "match": "(614) 555-0178",
+      "type": "callback",
+      "text": "The scammer's own phone number. This is where the real scam starts."
+    }
+  ],
+  "safe_signs": [],
+  "explanation": "This one is hard: the email really does come from PayPal. Scammers create a free account and use PayPal's own invoice system to send fake bills, so the sender address and link both pass the usual checks. The trap is the 'note from seller' with a phone number. When you call to 'cancel', the fake agent asks to connect to your computer to 'process the refund', then claims they refunded too much and pressures you to send the difference back. The lesson: a real sender doesn't make the message honest. Judge what it asks you to do.",
+  "correct_action": "Don't call the number and don't pay. Sign in to PayPal yourself (in the app, or by typing paypal.com), find the invoice, and report it as suspicious. Then delete the email.",
+  "follow_up": {
+    "question": "The sender really is service@paypal.com. Why is this still a scam?",
+    "options": [
+      {
+        "text": "It isn't. Real sender means real message",
+        "correct": false,
+        "feedback": "The sender is real, but the content was written by a scammer using PayPal's invoice feature."
+      },
+      {
+        "text": "Scammers can send invoices through PayPal's real system, and the note and phone number are theirs",
+        "correct": true,
+        "feedback": "Exactly. Checking the sender is a great habit, but also check what the message wants you to do."
+      },
+      {
+        "text": "Because PayPal never sends invoices",
+        "correct": false,
+        "feedback": "PayPal does send real invoices. That's exactly why this trick works."
+      }
+    ]
+  },
+  "origin": "adapted",
+  "origin_note": "Follows fake PayPal invoice emails described by the FTC.",
+  "source_url": "https://consumer.ftc.gov/consumer-alerts/2023/05/those-urgent-emails-metamask-paypal-are-phishing-scams",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

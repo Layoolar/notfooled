@@ -1,0 +1,75 @@
+{
+  "id": "bank-004",
+  "title": "Wells Fargo statement email",
+  "category": "bank-impersonation",
+  "channel": "email",
+  "difficulty": "intermediate",
+  "is_scam": false,
+  "brand": "wellsfargo",
+  "context": "You have a Wells Fargo checking account ending in 4821, and you get a statement email around this date every month.",
+  "sender_name": "Wells Fargo Online",
+  "sender_address": "alerts@notify.wellsfargo.com",
+  "subject": "Your Wells Fargo statement is ready",
+  "received_at": "6:30 AM",
+  "body": "Jordan Taylor\nEveryday Checking ...4821\n\nYour December statement is now available to view online.\n\nTo see it, sign on to Wells Fargo Online or open the Wells Fargo Mobile app, then go to Statements & Documents.\n\nFor your security, we'll never ask for your password, PIN or a one-time code by email.\n\nWells Fargo Online",
+  "links": [],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "notify.wellsfargo.com",
+      "type": "official-domain",
+      "text": "Read from the right: it ends in wellsfargo.com. 'notify.' in front is part of Wells Fargo's own address."
+    },
+    {
+      "target": "body",
+      "match": "Jordan Taylor",
+      "type": "uses-your-name",
+      "text": "It uses your full name."
+    },
+    {
+      "target": "body",
+      "match": "...4821",
+      "type": "specific-details",
+      "text": "It names your account by its last four digits."
+    },
+    {
+      "target": "body",
+      "match": "open the Wells Fargo Mobile app",
+      "type": "points-to-app",
+      "text": "It tells you to go to the app yourself. There's no link at all."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No deadline, no threat, nothing to verify. It's the same email you get every month."
+    }
+  ],
+  "explanation": "This one is real. It arrives when you expect it, uses your name and account, comes from a wellsfargo.com address, and doesn't contain a single link. It just tells you to go to the app. Messages that send you to the app rather than a link are the easiest kind to trust, because you're not trusting the email at all.",
+  "correct_action": "Nothing to do. Open the Wells Fargo app when you want to read the statement.",
+  "follow_up": {
+    "question": "This address has 'notify.' before wellsfargo.com. The fake USPS text had 'usps.' before redelivery-center.example. What's the difference?",
+    "options": [
+      {
+        "text": "There isn't one. Both have extra words, so both are fake",
+        "correct": false,
+        "feedback": "Extra words in front can be fine. What matters is what the address ends with."
+      },
+      {
+        "text": "Read from the right: this one ends in wellsfargo.com, the USPS one ends in redelivery-center.example",
+        "correct": true,
+        "feedback": "Yes. The end of an address (just before the first \"/\") tells you who really owns it."
+      },
+      {
+        "text": "Wells Fargo is a bank, so its emails are always safe",
+        "correct": false,
+        "feedback": "Scammers copy banks more than anyone. Check the address every time."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}

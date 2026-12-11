@@ -1,0 +1,68 @@
+{
+  "id": "delivery-002",
+  "title": "USPS tracking text",
+  "category": "delivery-scam",
+  "channel": "sms",
+  "difficulty": "beginner",
+  "is_scam": false,
+  "context": "You ordered a phone case online. The seller emailed you a USPS tracking number, and you signed up for text updates on usps.com using it. You got a 'shipped' text from this same number two days ago.",
+  "sender_name": "06734",
+  "sender_address": "06734",
+  "subject": null,
+  "received_at": "9:12 AM",
+  "body": "USPS: Your item 9400 1000 0000 0482 1390 77 is out for delivery on December 11, 2026 in COLUMBUS, OH 43215. Reply STOP to cancel updates.",
+  "links": [],
+  "attachments": [],
+  "red_flags": [],
+  "safe_signs": [
+    {
+      "target": "sender_address",
+      "match": "06734",
+      "type": "known-sender",
+      "text": "The same short code as the 'shipped' text you got after signing up."
+    },
+    {
+      "target": "body",
+      "match": "9400 1000 0000 0482 1390 77",
+      "type": "matches-your-action",
+      "text": "The tracking number matches the one the seller sent you, and you asked for these updates yourself."
+    },
+    {
+      "target": "body",
+      "match": "COLUMBUS, OH 43215",
+      "type": "specific-details",
+      "text": "Your actual city and ZIP code."
+    },
+    {
+      "target": "body",
+      "type": "no-request",
+      "text": "No link, no fee, no request to 'update' anything. It just tells you what's happening."
+    }
+  ],
+  "explanation": "This one is real. You asked for these updates, the tracking number matches, and it asks for nothing. Real USPS tracking texts only come after you sign up with a tracking number, and they don't contain links. Compare it with the fake USPS text: no fee, no deadline, no link.",
+  "correct_action": "Nothing to do. If you want more detail, look up the tracking number on usps.com yourself.",
+  "follow_up": {
+    "question": "An hour later, a text from a different number says: 'USPS: Delivery failed. Pay $0.85 to reschedule: usps-reschedule.example'. What do you do?",
+    "options": [
+      {
+        "text": "Pay it. You really are expecting a USPS package today",
+        "correct": false,
+        "feedback": "Scammers send these texts to millions of people, so some land on the same day as a real delivery. That's luck, not proof."
+      },
+      {
+        "text": "Ignore it and check the tracking number on usps.com yourself",
+        "correct": true,
+        "feedback": "Yes. It's from a different number, it has a link, and it asks for money. Real USPS texts don't."
+      },
+      {
+        "text": "Reply STOP to the number",
+        "correct": false,
+        "feedback": "Replying to a scam number tells them it's active, which can bring more scam texts."
+      }
+    ]
+  },
+  "origin": "synthetic",
+  "reviewed_by": "pending",
+  "license": "original",
+  "last_reviewed": "2026-12-11"
+}
