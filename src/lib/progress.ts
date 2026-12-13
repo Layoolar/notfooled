@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Answer } from "../types";
+import { addDays, localDate } from "./dates";
 
 /** A practice session in progress (or just finished). */
 export interface Session {
@@ -40,6 +41,14 @@ export interface Settings {
   timed: boolean;
 }
 
+/** A family or class group this device has joined. The token is this device's key for the group. */
+export interface GroupLink {
+  code: string;
+  name: string;
+  memberId: string;
+  token: string;
+}
+
 export interface Progress {
   /** Finished sessions, oldest first. */
   sessions: { date: string; correct: number; total: number }[];
@@ -53,6 +62,7 @@ export interface Progress {
   flagStats: Record<string, { found: number; missed: number }>;
   daily: DailyState;
   settings: Settings;
+  groups: GroupLink[];
 }
 
 const KEY = "phish-detect:v1";
@@ -65,6 +75,7 @@ export const EMPTY_PROGRESS: Progress = {
   flagStats: {},
   daily: { history: {}, lastDate: null, streak: 0, best: 0 },
   settings: { findMode: true, timed: false },
+  groups: [],
 };
 
 function dropUnknown(s: Session | null, knownIds?: Set<string>): Session | null {
@@ -84,6 +95,7 @@ export function loadProgress(knownIds?: Set<string>): Progress {
       ...saved,
       daily: { ...EMPTY_PROGRESS.daily, ...saved.daily },
       settings: { ...EMPTY_PROGRESS.settings, ...saved.settings },
+      groups: Array.isArray(saved.groups) ? saved.groups : [],
       current: dropUnknown(saved.current ?? null, knownIds),
       lastFinished: dropUnknown(saved.lastFinished ?? null, knownIds),
     };
@@ -120,16 +132,7 @@ export function useProgress(knownIds?: Set<string>) {
   return [progress, update] as const;
 }
 
-/** Local date as YYYY-MM-DD (the learner's own day, not UTC). */
-export function localDate(d = new Date()) {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-export function addDays(date: string, days: number) {
-  const [y, m, d] = date.split("-").map(Number);
-  return localDate(new Date(y, m - 1, d + days));
-}
+export { localDate, addDays } from "./dates";
 
 /** The streak to show today: it only counts if the last play was today or yesterday. */
 export function currentStreak(daily: DailyState, today = localDate()) {

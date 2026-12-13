@@ -7,17 +7,25 @@ import { useProgress } from "../lib/progress";
 import { ScenarioPlayer } from "../components/ScenarioPlayer";
 import { ShareButton } from "../components/ShareButton";
 import { absoluteUrl } from "../site";
+import { postSessionAnswers } from "../lib/api";
+import { useFeatures } from "../lib/features";
 
 /** One message on its own page: try it, then go on to a full practice. */
 export function Single({ scenario }: { scenario: Scenario }) {
   const [progress] = useProgress();
   const [answer, setAnswer] = useState<Answer | null>(null);
+  const features = useFeatures();
+  function choose(a: Answer) {
+    if (answer) return;
+    setAnswer(a);
+    if (features.db) void postSessionAnswers([{ id: scenario.id, answer: a }]);
+  }
 
   return (
     <ScenarioPlayer
       scenario={scenario}
       answer={answer}
-      onAnswer={setAnswer}
+      onAnswer={choose}
       findEnabled={progress?.settings.findMode ?? true}
     >
       <div className="rounded-2xl bg-indigo-50 p-5 ring-1 ring-indigo-100">

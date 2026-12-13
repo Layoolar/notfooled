@@ -13,6 +13,9 @@ import { ResultPanel, VerdictBanner } from "../components/ResultPanel";
 import { FindBar, FindIntro, HoverStatus, MessageView, ScenarioIntro } from "../components/ScenarioPlayer";
 import { ShareButton } from "../components/ShareButton";
 import { SITE, absoluteUrl } from "../site";
+import { beatPercent, get, postDaily, postGroupResults, type DailyStats } from "../lib/api";
+import { useFeatures } from "../lib/features";
+import { ReminderSignup } from "../components/ReminderSignup";
 
 type Phase = "intro" | "answer" | "find" | "done";
 
@@ -26,6 +29,7 @@ export function Daily({
   embed?: boolean;
 }) {
   const [progress, update] = useProgress();
+  const features = useFeatures();
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => setToday(localDate()), []);
 
@@ -45,7 +49,13 @@ export function Daily({
       timedDefault={progress.settings.timed}
       embed={embed}
       onTimedChange={(timed) => update((p) => ({ ...p, settings: { ...p.settings, timed } }))}
-      onFinish={(r) => update((p) => recordDaily(p, today, r))}
+      onFinish={(r) => {
+        update((p) => recordDaily(p, today, r));
+        if (features.db && !progress.daily.history[today]) {
+          void postDaily({ date: today, id: r.id, answer: r.answer, score: r.score });
+          if (progress.groups.length) void postGroupResults(progress.groups, today, r.score);
+        }
+      }}
     />
   );
 }
@@ -200,6 +210,11 @@ function Challenge({
       {phase === "done" && result && (
         <div ref={resultRef} className="scroll-mt-20">
           <ScoreCard result={result} today={today} streak={streak} best={best} embed={embed} />
+          {!embed && (
+            <div className="mb-5">
+              <ReminderSignup title="Don't break your streak" compact />
+            </div>
+          )}
         </div>
       )}
 
@@ -292,6 +307,18 @@ function ScoreCard({
   embed: boolean;
 }) {
   const signPoints = Math.round((60 * Math.min(r.found, r.need)) / Math.max(r.need, 1));
+  const { db } = useFeatures();
+  const [beat, setBeat] = useState<number | null>(null);
+  useEffect(() => {
+    if (!db) return;
+    let live = true;
+    // Give our own result a moment to be counted first.
+    const t = setTimeout(() => get<DailyStats>(`/api/daily-stats/${today}`).then((s) => live && setBeat(beatPercent(s, r.score))), 800);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [db, today, r.score]);
   return (
     <section className="mb-5 rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
       <p className="text-sm font-medium uppercase tracking-wide text-slate-500">Today&apos;s score</p>
@@ -313,6 +340,9 @@ function ScoreCard({
           </>
         )}
       </dl>
+      {beat !== null && (
+        <p className="mt-3 text-sm font-medium text-indigo-700">You scored higher than {beat}% of today&apos;s players.</p>
+      )}
       <p className="mt-4 text-sm text-slate-600">
         {streak > 0 ? `🔥 ${streak}-day streak` : "Start a streak tomorrow"} · best {best}
       </p>

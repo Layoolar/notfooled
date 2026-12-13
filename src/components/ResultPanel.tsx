@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { Answer, NumberedSign, Scenario } from "../types";
 import { Badge } from "./Highlight";
 import { Provenance } from "./Provenance";
+import { CrowdStats } from "./CrowdStats";
 
 const WHERE: Record<string, string> = {
   sender_name: "Sender name",
@@ -82,6 +83,8 @@ export function ResultPanel({
           </p>
         ) : undefined}
       </VerdictBanner>
+
+      <CrowdStats id={s.id} isScam={s.is_scam} />
 
       <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
         <h3 className="font-semibold text-slate-900">

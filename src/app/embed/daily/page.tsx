@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Daily } from "../../../views/Daily";
 import { getDailySchedule, getScenarios } from "../../../lib/content";
+import { publicFeatures } from "../../../server/env";
+import { FeaturesProvider } from "../../../lib/features";
 
 export const metadata: Metadata = {
   title: "Daily scam challenge",
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
 export default function EmbedDailyPage() {
   return (
     <div className="mx-auto max-w-2xl px-3 py-3">
-      <Daily scenarios={getScenarios()} schedule={getDailySchedule()} embed />
+      <FeaturesProvider value={publicFeatures()}>
+        <Daily scenarios={getScenarios()} schedule={getDailySchedule()} embed />
+      </FeaturesProvider>
     </div>
   );
 }

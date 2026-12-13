@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { currentStreak, localDate, useProgress } from "../lib/progress";
 import { flagTip } from "../lib/labels";
+import { useFeatures } from "../lib/features";
 
 /** The parts of the home page that depend on saved progress: daily card, resume, stats, settings. */
 export function HomeProgress() {
   const [progress, update] = useProgress();
+  const features = useFeatures();
 
   if (!progress) {
     return (
@@ -108,6 +110,23 @@ export function HomeProgress() {
             })}
           </ul>
         </section>
+      )}
+
+      {features.db && (
+        <Link
+          href="/family"
+          className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 hover:ring-indigo-300"
+        >
+          <span>
+            <span className="block font-medium text-slate-900">
+              {progress.groups.length ? `Your group${progress.groups.length > 1 ? "s" : ""}: ${progress.groups.map((g) => g.name).join(", ")}` : "Play with family or a class"}
+            </span>
+            <span className="block text-sm text-slate-500">
+              {progress.groups.length ? "See who played today." : "Do the daily challenge together and see each other's streaks."}
+            </span>
+          </span>
+          <span aria-hidden className="text-slate-400">→</span>
+        </Link>
       )}
 
       <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">

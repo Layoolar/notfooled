@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SITE } from "../../site";
+import { publicFeatures } from "../../server/env";
+import { FeaturesProvider } from "../../lib/features";
 
 const NAV = [
   { href: "/daily", label: "Daily" },
@@ -9,7 +11,9 @@ const NAV = [
 ];
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  const features = publicFeatures();
   return (
+    <FeaturesProvider value={features}>
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
@@ -60,6 +64,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <Link href="/practice" className="hover:text-slate-900">Practice</Link>
             <Link href="/scams" className="hover:text-slate-900">Scam library</Link>
             <Link href="/what-now" className="hover:text-slate-900">I think I got scammed</Link>
+            {features.db && <Link href="/family" className="hover:text-slate-900">Family &amp; class groups</Link>}
+            {features.reminders && <Link href="/reminders" className="hover:text-slate-900">Daily reminders</Link>}
+            {features.email && <Link href="/backup" className="hover:text-slate-900">Back up your progress</Link>}
             <Link href="/cheat-sheet" className="hover:text-slate-900">Printable cheat sheet</Link>
             <Link href="/partners" className="hover:text-slate-900">For teachers &amp; partners</Link>
             <Link href="/about" className="hover:text-slate-900">About</Link>
@@ -80,5 +87,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </div>
       </footer>
     </div>
+    </FeaturesProvider>
   );
 }

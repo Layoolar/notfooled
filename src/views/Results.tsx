@@ -8,6 +8,7 @@ import { categoryLabel, flagTip } from "../lib/labels";
 import { signsFor } from "../lib/scenarios";
 import type { Answer, Scenario } from "../types";
 import { ShareButton } from "../components/ShareButton";
+import { ReminderSignup } from "../components/ReminderSignup";
 import { absoluteUrl } from "../site";
 
 function headline(correct: number, total: number) {
@@ -145,6 +146,8 @@ export function Results({ scenarios }: { scenarios: Scenario[] }) {
           ))}
         </ul>
       </section>
+
+      <ReminderSignup title="Keep it fresh" blurb="Scams change every week. Get one short practice message a day by email, free." />
 
       <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <h2 className="font-semibold text-slate-900">Your answers</h2>

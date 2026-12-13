@@ -7,6 +7,8 @@ import { recordFlags, useProgress, type Session } from "../lib/progress";
 import { isCorrect, pickSession } from "../lib/session";
 import { signsFor } from "../lib/scenarios";
 import { ScenarioPlayer } from "../components/ScenarioPlayer";
+import { postSessionAnswers } from "../lib/api";
+import { useFeatures } from "../lib/features";
 
 /** Number of answered messages in a session that were answered correctly. */
 function countCorrect(session: Session, byId: Map<string, Scenario>) {
@@ -25,6 +27,7 @@ export function Practice({ scenarios }: { scenarios: Scenario[] }) {
   const params = useSearchParams();
   const wantsNew = params.get("new") === "1";
   const started = useRef(false);
+  const features = useFeatures();
 
   // Start a session if there isn't one (or the learner asked for a new one), once progress has loaded.
   useEffect(() => {
@@ -86,6 +89,9 @@ export function Practice({ scenarios }: { scenarios: Scenario[] }) {
       return;
     }
     const done = session;
+    // Anonymous counts for "X% of players got this right". One request per finished session.
+    if (features.db)
+      void postSessionAnswers(done.ids.filter((id) => done.answers[id]).map((id) => ({ id, answer: done.answers[id] })));
     update((p) => ({
       ...p,
       current: null,
